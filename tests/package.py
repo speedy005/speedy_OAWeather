@@ -32,7 +32,12 @@ with tempfile.TemporaryDirectory() as work:
     with zipfile.ZipFile(project / "2.4.2/speedy_OAWeather-2.4.2-GitHub-Update.zip") as archive:
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
-    ipk = repo / "packages" / (package + "_2.4.2-r0_all.ipk")
+    with zipfile.ZipFile(project / "2.4.3/speedy_OAWeather-2.4.3-GitHub-Update.zip") as archive:
+        archive.extractall(repo)
+    subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
+    old_smoke = Path(work) / "smoke243.py"
+    shutil.copyfile(repo / "tests/smoke.py", old_smoke)
+    ipk = repo / "packages" / (package + "_2.4.3-r0_all.ipk")
     root = Path(work) / "receiver"
     db = root / "var/lib/dpkg"
     db.mkdir(parents=True)
@@ -107,7 +112,7 @@ with tempfile.TemporaryDirectory() as work:
     def load_updater(expected):
         assert json.loads((target / "installed.json").read_text())["version"] == expected
         assert (target / "VERSION").read_text().strip() == expected
-        subprocess.run([sys.executable, project / "tests/smoke.py", target], check=True)
+        subprocess.run([sys.executable, project / "tests/smoke.py" if expected == current else old_smoke, target], check=True)
         pkg = types.ModuleType("fixture")
         pkg.__version__ = expected
         pkg._ = str
@@ -125,7 +130,7 @@ with tempfile.TemporaryDirectory() as work:
     for _ in range(2):
         subprocess.run(manager + ["-i", test_ipk], check=True)
         assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.2")
+    u = load_updater("2.4.3")
     assert u.check() == metadata and u.version("2.4.10") > u.version("2.4.9")
     with patch.object(u, "fetch", side_effect=u.HTTPError(url, 404, "Not Found", {}, None)):
         assert u.run("check") == "No data available."
@@ -207,7 +212,7 @@ with tempfile.TemporaryDirectory() as work:
     seed_caches()
     v.run("restore")
     assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.2")
+    u = load_updater("2.4.3")
     assert u.run("check") == metadata
     assert u.run("update", metadata) == "Installation complete. Restart Enigma2."
     assert u.run("check") == "Restart Enigma2."

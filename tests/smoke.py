@@ -66,6 +66,17 @@ sys.modules["Components.Element"] = NS(cached=lambda fn: fn)
 
 sys.modules["Components.Language"].language.getLanguage.return_value = "en_GB"
 cfg = sys.modules["Components.config"]
+class ConfigNothing:
+    pass
+
+
+def no_save(item):
+    item.save_disabled = True
+    return item
+
+
+cfg.ConfigNothing = ConfigNothing
+cfg.NoSave = no_save
 cfg.ConfigSubsection = NS
 cfg.ConfigSelection = cfg.ConfigText = cfg.ConfigSelectionNumber = cfg.ConfigYesNo = field
 cfg.config = NS(plugins=NS(), misc=NS(firstrun=field(default=False)),
@@ -87,6 +98,9 @@ with tempfile.TemporaryDirectory() as temp:
     assert Path(p.PLUGINPATH).resolve() == root.resolve()
     assert [d.name for d in p.Plugins()] == [name + " – Update", name, name]
     package = sys.modules[p.__package__]
+    expected_version = (root / "VERSION").read_text().strip()
+    assert p.__version__ == package.__version__ == expected_version
+    assert sys.modules[p.__package__ + ".updater"].__version__ == expected_version
     for code in "ar cs de el en fi fr hu it nl pl ru sk uk zh ua".split():
         sys.modules["Components.Language"].language.getLanguage.return_value = code
         package.localeInit()
@@ -126,9 +140,41 @@ with tempfile.TemporaryDirectory() as temp:
                     assert src == "session." + name
     h = p.weatherhandler
     setup = p.speedy_OAWeatherSettingsView(session)
-    setup["config"] = NS(getCurrent=lambda: ("Online update", settings.onlineUpdate))
-    setup.keySelect()
-    assert session.openWithCallback.call_args.kwargs["list"][0][1] == "check"
+    # Exercise the XML path, including the ConfigNothing filter in openATV Setup.
+    definition = ET.parse(root / "setup.xml").find("setup")
+    assert definition[-1].tag == "item" and definition[-1].get("level") == "0"
+    assert definition[-1].get("conditional") is None
+    assert settings.onlineUpdate.save_disabled and settings.onlineUpdate.getText() == "OK"
+    extension = next(d for d in p.Plugins() if Descriptor.WHERE_EXTENSIONSMENU in d.where)
+    for code in "ar cs de el en fi fr hu it nl pl ru sk uk zh".split():
+        sys.modules["Components.Language"].language.getLanguage.return_value = code
+        package.localeInit()
+        for enabled in (False, True):
+            settings.enabled.value = enabled
+            nodes = definition.iter("item") if enabled else definition.findall("item")
+            rows = []
+            for node in nodes:
+                option = getattr(settings, node.text.split(".")[-1])
+                if not isinstance(option, ConfigNothing):
+                    rows.append((package._(node.get("text")), option, package._(node.get("description"))))
+            assert rows[-1][1] is settings.onlineUpdate
+            assert sum(row[1] is settings.onlineUpdate for row in rows) == 1
+            assert rows[-1][0] == package._("Online update") and "OK" in rows[-1][2]
+            if code == "de":
+                assert rows[-1][0] == "Online-Update"
+            setup["config"] = NS(getCurrent=lambda: rows[-1])
+            session.openWithCallback.reset_mock()
+            setup.keySelect()
+            session.openWithCallback.assert_called_once()
+            opened = session.openWithCallback.call_args.kwargs
+            assert [item[1] for item in opened["list"]] == ["check", "backup", "restore"]
+            extension.fnc(session)
+            assert session.openWithCallback.call_count == 2
+            assert session.openWithCallback.call_args.kwargs == opened
+    sys.modules["Components.Language"].language.getLanguage.return_value = "en_GB"
+    package.localeInit()
+    setup.keyBlue()
+    session.open.assert_called_with(p.speedy_OAWeatherFavorites)
     for width, height in ((1280, 720), (1920, 1080)):
         p.getDesktop.return_value.size.return_value = NS(width=lambda: width, height=lambda: height)
         xml = ET.fromstring(p.weatherhelper.loadSkin(name + "Overview"))
@@ -138,6 +184,7 @@ with tempfile.TemporaryDirectory() as temp:
                 assert Path(node.get("pixmap")).is_file()
     overview = p.speedy_OAWeatherOverview(session)
     detail = p.speedy_OAWeatherDetailview(session, h.currLocation)
+    p.StaticText.assert_any_call(name + " " + expected_version)
     assert detail.nightSwitch("32", True) == "31"
     assert detail.nightSwitch("31", False) == "32"
     fav = p.speedy_OAWeatherFavorites(session)

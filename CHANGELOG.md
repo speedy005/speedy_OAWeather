@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.4.4
+
+- In den Wettereinstellungen ist „Online-Update“ der letzte auswählbare Eintrag. OK öffnet das vorhandene Update-Menü. Der Eintrag bleibt auch bei deaktivierter Wetteranzeige sichtbar.
+- Die Beschreibung erklärt die OK-Funktion in allen 15 Sprachen. Der Zugang über Blau lang und die Favoriten auf Blau kurz bleiben erhalten.
+
 ## 2.4.3
 
 - Testversion für das Online-Update von der korrigierten 2.4.2 über `master`. Versionsangaben, Paket und Prüfsummen wurden aktualisiert. Der Funktionsumfang bleibt unverändert.

@@ -26,7 +26,7 @@ from twisted.internet.reactor import callInThread
 from enigma import addFont, eTimer, getDesktop
 
 from Components.ActionMap import ActionMap, HelpableActionMap
-from Components.config import ConfigNothing, ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigText, ConfigYesNo, config
+from Components.config import ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigText, ConfigYesNo, NoSave, config
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Components.Sources.List import List
@@ -142,7 +142,8 @@ config.plugins.speedy_OAWeather.tempUnit = ConfigSelection(default="Celsius", ch
 config.plugins.speedy_OAWeather.windspeedMetricUnit = ConfigSelection(default="km/h", choices=[("km/h", _("km/h")), ("m/s", _("m/s"))])
 config.plugins.speedy_OAWeather.trendarrows = ConfigSelection(default=1, choices=[(0, _("Disabled")), (1, "▲▼"), (2, "∆∇"), (3, "↑↓"), (4, "↥↧"), (5, "⇧⇩"), (6, "⇑⇓"), (7, "∧∨"), (8, "<>"), (9, "+-")])
 config.plugins.speedy_OAWeather.weatherservice = ConfigSelection(default="MSN", choices=[("MSN", _("MSN weather")), ("OpenMeteo", _("Open-Meteo Wetter")), ("OpenWeather", _("OpenWeatherMap"))])
-config.plugins.speedy_OAWeather.onlineUpdate = ConfigNothing()
+# Setup.addItem skips ConfigNothing. A non-persistent single choice stays selectable.
+config.plugins.speedy_OAWeather.onlineUpdate = NoSave(ConfigSelection(default="open", choices=[("open", "OK")]))
 config.plugins.speedy_OAWeather.debug = ConfigYesNo(default=False)
 
 CACHEFILE = resolveFilename(SCOPE_CONFIG, "speedy_OAWeather.dat")

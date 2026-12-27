@@ -18,7 +18,7 @@ version = (project / "VERSION").read_text(encoding="ascii").strip()
 if not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}", version):
     raise ValueError("Invalid VERSION")
 baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
-prior_update = project / "2.4.2/speedy_OAWeather-2.4.2-GitHub-Update.zip"
+prior_versions = ("2.4.2", "2.4.3")
 with tempfile.TemporaryDirectory() as working:
     revision = version + "-r0"
     root = Path(working) / "root"
@@ -99,14 +99,15 @@ Description: speedy_OAWeather weather forecasts for Enigma2
         old = {key: previous.read(key) for key in previous.namelist()}
     if json.loads(old["version.json"])["version"] != "2.4.1":
         raise ValueError("Expected the original 2.4.1 GitHub ZIP")
-    with zipfile.ZipFile(prior_update) as previous:
-        old.update({key: previous.read(key) for key in previous.namelist()})
-    if old.get("VERSION", b"").strip() != b"2.4.2":
-        raise ValueError("Expected the corrected 2.4.2 update")
-    for line in old["SHA256SUMS"].decode().splitlines():
-        digest, key = line.split("  ", 1)
-        if hashlib.sha256(old[key]).hexdigest() != digest:
-            raise ValueError("Invalid baseline: " + key)
+    for prior in prior_versions:
+        with zipfile.ZipFile(project / prior / f"{name}-{prior}-GitHub-Update.zip") as previous:
+            old.update({key: previous.read(key) for key in previous.namelist()})
+        if old.get("VERSION", b"").strip() != prior.encode():
+            raise ValueError(f"Expected the {prior} update")
+        for line in old["SHA256SUMS"].decode().splitlines():
+            digest, key = line.split("  ", 1)
+            if hashlib.sha256(old[key]).hexdigest() != digest:
+                raise ValueError("Invalid baseline: " + key)
     release = {path.as_posix(): file.read_bytes() for path, file in sources.items()}
     for key, data in old.items():
         if key.startswith("packages/"):
