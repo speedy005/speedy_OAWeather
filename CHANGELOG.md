@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2.4.5
+
+- Neuer eigenständiger `installer.sh` für Erstinstallation und Aktualisierung über GitHub `master`. Der Installer prüft Python, Speicherplatz, Paketadresse und SHA-256.
+- Lokale Paketsicherung und Wiederherstellung mit demselben Format wie im Plugin. Bei einem fehlgeschlagenen Update versucht der Installer, die vorige Version wiederherzustellen.
+- Deutsche und englische Installationsanleitungen sowie zweisprachige Installer-Protokolle. Bestehende Einstellungen und Favoriten bleiben erhalten.
+
 ## 2.4.4
 
 - In den Wettereinstellungen ist „Online-Update“ der letzte auswählbare Eintrag. OK öffnet das vorhandene Update-Menü. Der Eintrag bleibt auch bei deaktivierter Wetteranzeige sichtbar.

@@ -18,7 +18,7 @@ version = (project / "VERSION").read_text(encoding="ascii").strip()
 if not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}", version):
     raise ValueError("Invalid VERSION")
 baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
-prior_versions = ("2.4.2", "2.4.3")
+prior_versions = ("2.4.2", "2.4.3", "2.4.4")
 with tempfile.TemporaryDirectory() as working:
     revision = version + "-r0"
     root = Path(working) / "root"
@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory() as working:
     plugin = base / "Plugins/Extensions" / name
     plugin.mkdir(parents=True)
     for filename in ("VERSION", "__init__.py", "plugin.py", "updater.py", "plugin.png", "keymap.xml", "setup.xml",
-                     "skin.xml", "skin_FHD.xml", "COPYING", "README.md"):
+                     "skin.xml", "skin_FHD.xml", "COPYING", "README.md", "README.en.md", "installer.sh"):
         shutil.copyfile(project / filename, plugin / filename)
     catalogs = sorted(project.glob("locale/*/LC_MESSAGES/speedy_OAWeather.mo"))
     if len(catalogs) != 15:
@@ -47,6 +47,7 @@ with tempfile.TemporaryDirectory() as working:
     files = sorted(p for p in root.rglob("*") if p.is_file())
     for path in [root, *root.rglob("*")]:
         path.chmod(0o755 if path.is_dir() else 0o644)
+    (plugin / "installer.sh").chmod(0o755)
     control = root / "DEBIAN"
     control.mkdir(mode=0o755)
     size = sum((p.stat().st_size + 1023) // 1024 for p in files)
@@ -78,6 +79,12 @@ Description: speedy_OAWeather weather forecasts for Enigma2
     subprocess.run(build, check=True)
     output = project / version
     output.mkdir(exist_ok=True)
+    installer = output / "installer.sh"
+    shutil.copyfile(plugin / "installer.sh", installer)
+    installer.chmod(0o755)
+    docs = [output / file for file in ("README.md", "README.en.md", "CHANGELOG.md")]
+    for doc in docs:
+        shutil.copyfile(project / doc.name, doc)
     standalone = output / ipk.name
     shutil.copyfile(ipk, standalone)
     archive = output / f"{name}-{version}-GitHub-Update.zip"
@@ -120,8 +127,10 @@ Description: speedy_OAWeather weather forecasts for Enigma2
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as out:
         for path, data in sorted(release.items()):
             if old.get(path) != data:
-                out.writestr(path, data)
+                item = zipfile.ZipInfo(path)
+                item.external_attr = (0o100755 if path in ("installer.sh", "packaging/preinst", "packaging/cache-cleanup") else 0o100644) << 16
+                out.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED)
     sums = "".join(f"{hashlib.sha256(artifact.read_bytes()).hexdigest()}  {artifact.name}\n"
-                   for artifact in (standalone, archive, index))
+                   for artifact in (standalone, archive, index, installer, *docs))
     (output / "SHA256SUMS.txt").write_text(sums)
     (project / "SHA256SUMS.txt").write_text(sums.replace("  ", f"  {version}/"))

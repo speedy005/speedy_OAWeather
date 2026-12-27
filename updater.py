@@ -44,7 +44,24 @@ def fetch(path, limit):
     return data
 
 
+class RestartRequired(RuntimeError):
+    pass
+
+
+def installed():
+    # Keep the loaded version distinct from the version now on disk.
+    on_disk = (PLUGIN / "VERSION").read_text(encoding="ascii").strip()
+    index = json.loads((PLUGIN / "installed.json").read_text())
+    version(on_disk)
+    if index["version"] != on_disk:
+        raise ValueError("VERSION and installed.json disagree")
+    if _restart or on_disk != __version__:
+        raise RestartRequired(_("Restart Enigma2."))
+    return index
+
+
 def check():
+    installed()
     info = json.loads(fetch("version.json", 8192))
     if (info["repository"] != REPOSITORY or info["branch"] != "master" or
             info["url"] != RAW + "packages/" + filename(info["version"])):
@@ -67,9 +84,7 @@ def member(name, data):
 
 def backup():
     # Rebuild an offline IPK from the installed files and original control archive.
-    index = json.loads((PLUGIN / "installed.json").read_text())
-    if index["version"] != __version__:
-        raise RuntimeError("Restart Enigma2 first")
+    index = installed()
     files = index["files"]
     files["Plugins/Extensions/speedy_OAWeather/installed.json"] = None
     payload = BytesIO()
@@ -83,7 +98,7 @@ def backup():
                 raise ValueError("Modified installation: " + relative)
             entry = tarfile.TarInfo("./usr/lib/enigma2/python/" + relative)
             entry.size = len(content)
-            entry.mode = 0o644
+            entry.mode = 0o755 if relative.endswith("/installer.sh") else 0o644
             tar.addfile(entry, BytesIO(content))
     control = (PLUGIN / "control.tar.gz").read_bytes()
     data = (b"!<arch>\n" + member("debian-binary", b"2.0\n") +
@@ -110,12 +125,18 @@ def install(path, rollback=False):
 
 
 def restore():
+    installed()
+    _restore_backup()
+
+
+def _restore_backup():
     path = max(BACKUPS.glob("backup-*.ipk"), key=lambda f: f.stat().st_mtime)
     verify(path.read_bytes(), path.stem[7:])
     install(path, rollback=True)
 
 
 def update(info):
+    installed()
     path = filename(info["version"])
     if version(info["version"]) <= version(__version__) or info["package"] != PACKAGE:
         raise ValueError("Not a newer version")
@@ -129,7 +150,7 @@ def update(info):
         try:
             install(ipk)
         except (OSError, subprocess.CalledProcessError):
-            restore()
+            _restore_backup()
             return _("Update failed. Backup restored. Restart Enigma2.")
     return _("Installation complete. Restart Enigma2.")
 
@@ -174,6 +195,8 @@ def menu(session, **kwargs):
             session.open(MessageBox, result, type=MessageBox.TYPE_INFO)
 
     def failed(error):
+        if error.check(RestartRequired):
+            return done(_("Restart Enigma2."))
         print("[speedy_OAWeather]", error.getErrorMessage())
         session.open(MessageBox, _("Operation failed. Check the log."), type=MessageBox.TYPE_ERROR)
 
