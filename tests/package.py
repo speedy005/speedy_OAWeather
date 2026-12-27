@@ -1,6 +1,8 @@
 """Test package lifecycle in a private root, with simulated receiver dependencies."""
 from pathlib import Path
 import hashlib
+import py_compile
+from importlib.machinery import SourceFileLoader
 import importlib.util
 import types
 import json
@@ -20,13 +22,17 @@ def snapshot(folder):
 project = Path(__file__).resolve().parents[1]
 other = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
 baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
-release = project / "2.4.2"
+current = (project / "VERSION").read_text().strip()
+release = project / current
 package = "enigma2-plugin-extensions-speedy-oaweather"
 with tempfile.TemporaryDirectory() as work:
     repo = Path(work) / "repo"
     with zipfile.ZipFile(baseline) as archive:
         archive.extractall(repo)
-    ipk = repo / "packages" / (package + "_2.4.1-r0_all.ipk")
+    with zipfile.ZipFile(project / "2.4.2/speedy_OAWeather-2.4.2-GitHub-Update.zip") as archive:
+        archive.extractall(repo)
+    subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
+    ipk = repo / "packages" / (package + "_2.4.2-r0_all.ipk")
     root = Path(work) / "receiver"
     db = root / "var/lib/dpkg"
     db.mkdir(parents=True)
@@ -62,6 +68,9 @@ with tempfile.TemporaryDirectory() as work:
     tools = base / "Tools"
     tools.mkdir()
     (tools / "Weatherinfo.py").touch()
+    foreign = base / "Components/Converter/__pycache__/speedy_TheWeather.cpython-311.pyc"
+    foreign.parent.mkdir(parents=True)
+    foreign.write_bytes(b"untouched")
     before = snapshot(base)
     repo = Path(work) / "repo"
     with zipfile.ZipFile(next(release.glob("*GitHub-Update.zip"))) as archive:
@@ -73,12 +82,12 @@ with tempfile.TemporaryDirectory() as work:
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
     metadata = json.loads((repo / "version.json").read_text())
     url = "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/"
-    assert metadata["branch"] == "master" and metadata["version"] == "2.4.2"
-    assert metadata["url"] == url + "packages/" + package + "_2.4.2-r0_all.ipk"
+    assert metadata["branch"] == "master" and metadata["version"] == current
+    assert metadata["url"] == url + "packages/" + package + f"_{current}-r0_all.ipk"
     new_ipk = next(release.glob("*.ipk"))
     assert new_ipk.read_bytes() == (repo / "packages" / new_ipk.name).read_bytes()
     payload = snapshot(raw / "usr/lib/enigma2/python")
-    assert len(payload) == 119 and before.keys().isdisjoint(payload)
+    assert len(payload) == 120 and before.keys().isdisjoint(payload)
     assert not any("optional" in p.parts for p in payload)
     settings = root / "etc/enigma2"
     settings.mkdir(parents=True)
@@ -96,9 +105,9 @@ with tempfile.TemporaryDirectory() as work:
             assert snapshot(base) == {**before, **snapshot(tree / "usr/lib/enigma2/python")}
 
     def load_updater(expected):
-        assert f'__version__ = "{expected}"' in (target / "__init__.py").read_text()
-        if expected == "2.4.2":
-            subprocess.run([sys.executable, project / "tests/smoke.py", target], check=True)
+        assert json.loads((target / "installed.json").read_text())["version"] == expected
+        assert (target / "VERSION").read_text().strip() == expected
+        subprocess.run([sys.executable, project / "tests/smoke.py", target], check=True)
         pkg = types.ModuleType("fixture")
         pkg.__version__ = expected
         pkg._ = str
@@ -116,7 +125,7 @@ with tempfile.TemporaryDirectory() as work:
     for _ in range(2):
         subprocess.run(manager + ["-i", test_ipk], check=True)
         assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.1")
+    u = load_updater("2.4.2")
     assert u.check() == metadata and u.version("2.4.10") > u.version("2.4.9")
     with patch.object(u, "fetch", side_effect=u.HTTPError(url, 404, "Not Found", {}, None)):
         assert u.run("check") == "No data available."
@@ -147,12 +156,65 @@ with tempfile.TemporaryDirectory() as work:
     with patch.object(u, "install", fail_install):
         assert "failed" in u.update(metadata)
         assert snapshot(base) == {**before, **payload}
-    u.run("update", metadata)
-    v = load_updater("2.4.2")
+    # Recreate the timestamp/size collision using the original 2.4.0 package.
+    original = project / "2.4.0" / (package + "_2.4.0-r0_all.ipk")
+    init = target / "__init__.py"
+    if original.exists():
+        history = Path(work) / "old-cache"
+        old_init = history / init.relative_to(root)
+        subprocess.run(["dpkg-deb", "-x", original, history], check=True)
+        py_compile.compile(str(old_init), doraise=True, invalidation_mode=py_compile.PycInvalidationMode.TIMESTAMP)
+        old_ipk = repo / "packages" / (package + "_2.4.1-r0_all.ipk")
+        subprocess.run(["dpkg-deb", "-x", old_ipk, history], check=True)
+        assert '2.4.1' in old_init.read_text()
+        assert '2.4.0' in SourceFileLoader("old", str(old_init)).get_code("old").co_consts
+        print("Reproduced stale 2.4.0 bytecode with 2.4.1 on disk")
+
+    def seed_caches():
+        for path in [init, target / "updater.py", target / "plugin.py",
+                     base / "Components/Converter/speedy_OAWeather.py",
+                     base / "Components/Sources/speedy_OAWeather.py",
+                     base / "Components/Renderer/speedy_OAWeatherPixmap.py"]:
+            path.with_suffix(".pyc").write_bytes(b"stale")
+            cached = path.parent / "__pycache__" / (path.stem + ".cpython-311.opt-1.pyc")
+            cached.parent.mkdir(exist_ok=True)
+            cached.write_bytes(b"stale")
+
+    seed_caches()
+    simulate_install(new_ipk)
+    assert foreign.read_bytes() == b"untouched"
+    assert subprocess.check_output(["dpkg-deb", "-f", new_ipk, "Version"], text=True).strip() == current + "-r0"
+    v = load_updater(current)
     assert v.check() is None
+    with patch.object(v, "__version__", "2.4.0"):
+        for operation in (v.check, v.backup, v.restore):
+            try:
+                operation()
+            except v.RestartRequired:
+                continue
+            raise AssertionError("Running old code accepted")
+    index = target / "installed.json"
+    previous = index.read_bytes()
+    index.write_text(json.dumps({"version": "2.4.0"}))
+    try:
+        v.check()
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Inconsistent installation accepted")
+    index.write_bytes(previous)
+    # Downgrade, then test the genuine update path from the previous updater.
+    seed_caches()
     v.run("restore")
     assert snapshot(base) == {**before, **payload}
+    u = load_updater("2.4.2")
+    assert u.run("check") == metadata
+    assert u.run("update", metadata) == "Installation complete. Restart Enigma2."
+    assert u.run("check") == "Restart Enigma2."
+    v = load_updater(current)
+    assert v.check() is None
     backup = next(v.BACKUPS.glob("*.ipk"))
+    raw_backup = backup.read_bytes()
     backup.write_bytes(b"corrupt")
     try:
         v.restore()
@@ -160,6 +222,16 @@ with tempfile.TemporaryDirectory() as work:
         pass
     else:
         raise AssertionError("Corrupt backup accepted")
+    backup.write_bytes(raw_backup)
+    v.run("restore")
+    assert v.run("check") == "Restart Enigma2."
+    assert snapshot(base) == {**before, **payload}
+    simulate_install(new_ipk)
+    v = load_updater(current)
+    v.run("backup")
+    seed_caches()
+    v.run("restore")
+    assert load_updater(current).check() is None
     subprocess.run(manager + ["--remove", package], check=True)
     assert snapshot(base) == before and not target.exists()
     assert saved.items() <= snapshot(settings).items()

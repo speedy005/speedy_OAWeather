@@ -1,6 +1,14 @@
 # Änderungen
 
+## 2.4.3
+
+- Testversion für das Online-Update von der korrigierten 2.4.2 über `master`. Versionsangaben, Paket und Prüfsummen wurden aktualisiert. Der Funktionsumfang bleibt unverändert.
+
 ## 2.4.2
+
+- Die Versionsanzeige, das IPK und die Update-Metadaten verwenden die gemeinsame Datei `VERSION`.
+- Die Paketverwaltung entfernt beim Wechsel veralteten Python-Bytecode des Plugins und seiner drei Komponenten. Neustart- und Integritätsprüfungen bleiben aktiv.
+- Bei blockiertem Update von 2.4.1 das korrigierte IPK direkt installieren und Enigma2 neu starten.
 
 - HD und Full HD verwenden passende Skins mit getrennten Flächen für Aktualisierungszeit, Datum und Wochentag. Die Detailzeilen und die untere Tastenleiste wurden angepasst.
 - Tag und Nacht erscheinen als übersetzbare Beschriftungen in allen 15 Sprachen.

@@ -1,6 +1,6 @@
 """Build both packages from the same allowlisted installation tree."""
 from pathlib import Path
-import ast
+import re
 import shutil
 import subprocess
 import tempfile
@@ -14,21 +14,20 @@ os.environ["SOURCE_DATE_EPOCH"] = "1767225600"
 project = Path(__file__).resolve().parents[1]
 name = "speedy_OAWeather"
 package = "enigma2-plugin-extensions-speedy-oaweather"
-current = next(node.value.value for node in ast.parse((project / "__init__.py").read_text()).body
-               if isinstance(node, ast.Assign) and node.targets[0].id == "__version__")
+version = (project / "VERSION").read_text(encoding="ascii").strip()
+if not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}", version):
+    raise ValueError("Invalid VERSION")
 baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
-version = current
+prior_update = project / "2.4.2/speedy_OAWeather-2.4.2-GitHub-Update.zip"
 with tempfile.TemporaryDirectory() as working:
     revision = version + "-r0"
     root = Path(working) / "root"
     base = root / "usr/lib/enigma2/python"
     plugin = base / "Plugins/Extensions" / name
     plugin.mkdir(parents=True)
-    for filename in ("__init__.py", "plugin.py", "updater.py", "plugin.png", "keymap.xml", "setup.xml",
+    for filename in ("VERSION", "__init__.py", "plugin.py", "updater.py", "plugin.png", "keymap.xml", "setup.xml",
                      "skin.xml", "skin_FHD.xml", "COPYING", "README.md"):
         shutil.copyfile(project / filename, plugin / filename)
-    init = plugin / "__init__.py"
-    init.write_text(init.read_text().replace(f'__version__ = "{current}"', f'__version__ = "{version}"'))
     catalogs = sorted(project.glob("locale/*/LC_MESSAGES/speedy_OAWeather.mo"))
     if len(catalogs) != 15:
         raise ValueError("Expected 15 compiled translations")
@@ -65,6 +64,9 @@ Description: speedy_OAWeather weather forecasts for Enigma2
 """)
     shutil.copyfile(project / "packaging/preinst", control / "preinst")
     (control / "preinst").chmod(0o755)
+    for hook in ("postinst", "prerm"):
+        shutil.copyfile(project / "packaging/cache-cleanup", control / hook)
+        (control / hook).chmod(0o755)
     ipk = Path(working) / f"{package}_{revision}_all.ipk"
     build = ["dpkg-deb", "--root-owner-group", "-Zgzip", "--build", root, ipk]
     subprocess.run(build, check=True)
@@ -82,14 +84,14 @@ Description: speedy_OAWeather weather forecasts for Enigma2
     sources = {p.relative_to(plugin): p for p in files if plugin in p.parents}
     sources.update({p.relative_to(base): p for p in files if plugin not in p.parents})
     for pattern in ("locale/*.pot", "locale/*/LC_MESSAGES/*.po", "tests/*.py",
-                    "packaging/*.py", "packaging/preinst", ".gitignore", ".gitattributes", "CHANGELOG.md"):
+                    "packaging/*.py", "packaging/preinst", "packaging/cache-cleanup", ".gitignore", ".gitattributes", "CHANGELOG.md"):
         for path in project.glob(pattern):
             sources[path.relative_to(project)] = path
     manifest = {"package": package, "version": version, "repository": "https://github.com/speedy005/speedy_OAWeather",
                 "branch": "master",
                 "url": "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/packages/" + ipk.name,
                 "sha256": hashlib.sha256(ipk.read_bytes()).hexdigest()}
-    index = Path(working) / "version.json"
+    index = output / "version.json"
     index.write_text(json.dumps(manifest, indent=2) + "\n")
     sources[Path("version.json")] = index
     sources[Path("packages") / ipk.name] = ipk
@@ -97,6 +99,14 @@ Description: speedy_OAWeather weather forecasts for Enigma2
         old = {key: previous.read(key) for key in previous.namelist()}
     if json.loads(old["version.json"])["version"] != "2.4.1":
         raise ValueError("Expected the original 2.4.1 GitHub ZIP")
+    with zipfile.ZipFile(prior_update) as previous:
+        old.update({key: previous.read(key) for key in previous.namelist()})
+    if old.get("VERSION", b"").strip() != b"2.4.2":
+        raise ValueError("Expected the corrected 2.4.2 update")
+    for line in old["SHA256SUMS"].decode().splitlines():
+        digest, key = line.split("  ", 1)
+        if hashlib.sha256(old[key]).hexdigest() != digest:
+            raise ValueError("Invalid baseline: " + key)
     release = {path.as_posix(): file.read_bytes() for path, file in sources.items()}
     for key, data in old.items():
         if key.startswith("packages/"):
@@ -111,6 +121,6 @@ Description: speedy_OAWeather weather forecasts for Enigma2
             if old.get(path) != data:
                 out.writestr(path, data)
     sums = "".join(f"{hashlib.sha256(artifact.read_bytes()).hexdigest()}  {artifact.name}\n"
-                   for artifact in (standalone, archive))
+                   for artifact in (standalone, archive, index))
     (output / "SHA256SUMS.txt").write_text(sums)
     (project / "SHA256SUMS.txt").write_text(sums.replace("  ", f"  {version}/"))
