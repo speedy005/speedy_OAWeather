@@ -9,7 +9,7 @@
 ![Languages](https://img.shields.io/badge/Languages-15-00a8a8?style=flat-square)
 ![Package](https://img.shields.io/badge/Package-IPK-f3ae47?style=flat-square)
 
-[English](#english) · [Deutsch](#deutsch) · [Source code](https://github.com/speedy005/speedy_OAWeather/tree/master) · [Version information](https://github.com/speedy005/speedy_OAWeather/blob/master/version.json)
+[English](#english) · [Deutsch](#deutsch) · [Source code](https://github.com/speedy005/speedy_OAWeather/tree/master) · [Installer](https://github.com/speedy005/speedy_OAWeather/blob/master/installer.sh) · [Version information](https://github.com/speedy005/speedy_OAWeather/blob/master/version.json)
 
 </div>
 
@@ -33,6 +33,7 @@
 | 📺 TV-friendly interface | HD and Full HD layouts; display may vary with your active skin |
 | 🌍 Languages | 15 language catalogues |
 | 🔄 Online updates | Version check via GitHub, SHA-256 integrity verification and confirmation before installation |
+| 📦 Installer | Optional shell installer for initial installation and updates (2.4.5; once published) |
 | 🛟 Backup & recovery | Create a backup and restore an earlier installation if necessary |
 
 Weather data is provided by **MSN Weather**. Availability and detail depend on the location and the data provider.
@@ -40,6 +41,24 @@ Weather data is provided by **MSN Weather**. Availability and detail depend on t
 ### Installation
 
 **Requirements:** Enigma2 with Python 3, an internet connection and sufficient free storage for installation and backups.
+
+#### Option A — GitHub installer (2.4.5)
+
+Once `installer.sh` is published in the root of `master`, download it via SSH on your receiver:
+
+```sh
+wget -O /tmp/speedy_OAWeather-installer.sh https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/installer.sh
+```
+
+Check that the download succeeded and review the script before running it. Only execute code from a trusted source.
+
+```sh
+sh /tmp/speedy_OAWeather-installer.sh
+```
+
+The installer is intended to select the current IPK using `version.json`, verify the package's SHA-256 checksum, check Python and available storage, and preserve existing settings and favourites. For upgrades, retain a backup. Follow the installer messages and restart the Enigma2 GUI after a successful installation.
+
+#### Option B — Manual IPK installation
 
 1. Obtain the matching `.ipk` package from the project repository.
 2. Transfer it to `/tmp` on your receiver.
@@ -71,7 +90,7 @@ From live television, open the Enigma2 extensions menu (on some openATV configur
 
 **speedy_OAWeather – Update → Check for updates**
 
-The 2.4.2 layout also introduces an update entry in the weather settings:
+In newer versions, the update entry is also intended to be available in the weather settings (from the 2.4.4 menu correction):
 
 **Weather overview → MENU → Online update**
 
@@ -80,7 +99,7 @@ Updates use the repository's `master` branch and its `version.json` metadata. Co
 > [!IMPORTANT]
 > Keep sufficient flash space for the update and backup. On multiboot receivers, other installed images may share the same partition. If an update fails, retain the current installation, check the free space with `df -h /` and consult the updater log. Never disable checksum or space checks.
 
-Check the pending version and known issues before installing. The 2.4.x update and layout changes are being tested on openATV 8.1; compatibility with every image and skin is not guaranteed.
+Check the offered version and known issues before installing. The 2.4.5 installer and in-plugin update entry still require confirmation on the receiver. The 2.4.x update and layout changes are being tested on openATV 8.1; compatibility with every image and skin is not guaranteed.
 
 ### Support
 
@@ -108,6 +127,7 @@ Please include your receiver model, Enigma2 image, Python version, installed plu
 | 📺 TV-gerechte Oberfläche | HD- und Full-HD-Layouts; Darstellung abhängig vom aktiven Skin |
 | 🌍 Sprachen | 15 Sprachkataloge |
 | 🔄 Online-Updates | Versionsprüfung über GitHub, SHA-256-Integritätsprüfung und Bestätigung vor der Installation |
+| 📦 Installer | Optionaler Shell-Installer für Erstinstallation und Updates (2.4.5; nach Veröffentlichung) |
 | 🛟 Sicherung & Wiederherstellung | Sicherung erstellen und bei Bedarf eine frühere Installation wiederherstellen |
 
 Die Wetterdaten stammen von **MSN Weather**. Verfügbarkeit und Umfang hängen vom Standort und vom Datenanbieter ab.
@@ -115,6 +135,24 @@ Die Wetterdaten stammen von **MSN Weather**. Verfügbarkeit und Umfang hängen v
 ### Installation
 
 **Voraussetzungen:** Enigma2 mit Python 3, Internetverbindung und ausreichend freier Speicherplatz für die Installation sowie Sicherungen.
+
+#### Variante A — GitHub-Installer (2.4.5)
+
+Sobald `installer.sh` im Stammverzeichnis von `master` veröffentlicht wurde, per SSH auf dem Receiver herunterladen:
+
+```sh
+wget -O /tmp/speedy_OAWeather-installer.sh https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/installer.sh
+```
+
+Prüfe, ob der Download erfolgreich war, und kontrolliere das Skript vor der Ausführung. Nur Code aus einer vertrauenswürdigen Quelle starten.
+
+```sh
+sh /tmp/speedy_OAWeather-installer.sh
+```
+
+Der Installer soll das aktuelle IPK anhand von `version.json` auswählen, die SHA-256-Prüfsumme, Python und den freien Speicher prüfen sowie bestehende Einstellungen und Favoriten erhalten. Bei Updates eine Sicherung aufbewahren. Den Installationsmeldungen folgen und nach erfolgreicher Installation die Enigma2-GUI neu starten.
+
+#### Variante B — Manuelle IPK-Installation
 
 1. Das passende `.ipk`-Paket aus dem Projekt-Repository herunterladen.
 2. Die Datei nach `/tmp` auf dem Receiver übertragen.
@@ -146,7 +184,7 @@ Im normalen Fernsehbild das Enigma2-Erweiterungsmenü öffnen (bei manchen openA
 
 **speedy_OAWeather – Aktualisieren → Nach Updates suchen**
 
-Mit dem Layout-Update 2.4.2 kommt zusätzlich ein Zugang über die Wettereinstellungen hinzu:
+In neueren Versionen ist zusätzlich ein Zugang über die Wettereinstellungen vorgesehen (ab der Menükorrektur in 2.4.4):
 
 **Wetterübersicht → MENU → Online-Update**
 
@@ -155,7 +193,7 @@ Der Updater verwendet den Branch `master` und die Versionsinformationen in `vers
 > [!IMPORTANT]
 > Ausreichend freien Flash-Speicher für Update und Sicherung vorhalten. Bei Multiboot können sich mehrere Images eine Partition teilen. Wenn ein Update fehlschlägt, bestehende Installation behalten, freien Speicher mit `df -h /` prüfen und das Updateprotokoll auswerten. Prüfsummen- und Speicherplatzkontrollen nicht deaktivieren.
 
-Vor der Installation bitte die angebotene Version und bekannte Probleme beachten. Die Update- und Layoutänderungen der 2.4.x-Reihe werden auf openATV 8.1 erprobt. Eine Kompatibilität mit jedem Image und Skin ist nicht gewährleistet.
+Vor der Installation bitte die angebotene Version und bekannte Probleme beachten. Der Installer in 2.4.5 und der Update-Menüpunkt benötigen noch eine Bestätigung auf dem Receiver. Die Update- und Layoutänderungen der 2.4.x-Reihe werden auf openATV 8.1 erprobt. Eine Kompatibilität mit jedem Image und Skin ist nicht gewährleistet.
 
 ### Support
 
