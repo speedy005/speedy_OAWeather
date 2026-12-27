@@ -1,63 +1,174 @@
-# speedy_OAWeather
+<div align="center">
 
-Wetter für Enigma2 mit MSN, Open-Meteo und OpenWeatherMap. Version 2.4.2 enthält ein vollständiges IPK und ein GitHub-Update auf Basis von 2.4.1.
+<img src="speedy_OAWeather.png" alt="speedy_OAWeather — Weather for Enigma2" width="100%">
 
-## Installation auf der Box
+**Your weather. Your receiver. Your way.**
 
-Das Image benötigt opkg, Enigma2 unter `/usr/lib/enigma2/python`, Python ab 3.8, Twisted, HTTPS mit gültigen Stammzertifikaten und `Tools.Weatherinfo`. Das Installationsskript prüft den Modulpfad und bei direkter Installation die Python-Importe. Vor dem Installieren den SHA-256-Wert mit der Prüfsummendatei aus dem jeweiligen Ausgabeverzeichnis vergleichen.
+![Platform](https://img.shields.io/badge/Platform-Enigma2-0b1628?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3-2379bc?style=flat-square)
+![Languages](https://img.shields.io/badge/Languages-15-00a8a8?style=flat-square)
+![Package](https://img.shields.io/badge/Package-IPK-f3ae47?style=flat-square)
 
-Das IPK nach `/tmp/` kopieren und auf dem Receiver ausführen
+[English](#english) · [Deutsch](#deutsch) · [Source code](https://github.com/speedy005/speedy_OAWeather/tree/master) · [Version information](https://github.com/speedy005/speedy_OAWeather/blob/master/version.json)
 
-```sh
-opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.2-r0_all.ipk
-```
+</div>
 
-Danach Enigma2 neu starten. Im Plugin-Menü **speedy_OAWeather** öffnen. Über Menü den Dienst und Standort auswählen. OpenWeatherMap benötigt einen eigenen API-Schlüssel. Zusätzliche Symbole gehören nach `/usr/share/enigma2/WeatherIconSets/NAME`. Bei aktiviertem Umbra-Skin ist die Auswahl ausgeblendet.
+---
 
-Das IPK installiert das Plugin unter `Plugins/Extensions/speedy_OAWeather` und die drei eigenen Module unter `Components/Sources`, `Components/Converter` und `Components/Renderer`. Die Konfiguration verwendet `config.plugins.speedy_OAWeather`. Andere Wetterplugins und vorhandene Skins bleiben unberührt.
+<a id="english"></a>
 
-## Update, Sicherung und Wiederherstellung
+## English
 
-In der Wetterübersicht **Menü → Online-Update → OK** wählen. Alternativ im Erweiterungsmenü **speedy_OAWeather – Aktualisieren** öffnen. Die Bezeichnung hängt von der Sprache ab.
+**speedy_OAWeather** brings a detailed weather forecast directly to your Enigma2 receiver. Check current conditions, explore the coming days and switch between your favourite locations — all from the comfort of your sofa, using your remote control.
 
-1. **Nach Updates suchen** liest ausschließlich [version.json auf master](https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/version.json). Bei leerem Repository ist noch keine Aktualisierung möglich. Es gibt keine automatische Installation.
-2. Nach Bestätigung wird das neuere IPK über HTTPS aus `packages/` auf demselben Branch geladen. Paketname, Versionsnummer, Zieladresse und SHA-256 müssen stimmen. Die Prüfsumme stammt aus demselben Repository und ist keine unabhängige Signatur.
-3. Vor dem Paketwechsel prüft das Plugin die installierten Dateien und erstellt aus ihnen ein lokales IPK. Bei abweichenden Dateien bricht der Vorgang ab. Scheitert opkg, versucht das Plugin automatisch, das gesicherte Paket erneut zu installieren.
-4. **Sicherung erstellen** speichert den installierten Paketstand auch ohne Update. Die letzte Sicherung liegt unter `/etc/enigma2/speedy_OAWeather-backups/`. Eine neue Sicherung ersetzt die vorherige. **Sicherung wiederherstellen** prüft die Datei gegen den SHA-256-Wert im Dateinamen und installiert sie nach Bestätigung. Anschließend Enigma2 neu starten.
+### Features
 
-Die Sicherung umfasst den Plugin-Code, die drei Komponenten, Bilder und Übersetzungen. Einstellungen, API-Schlüssel, Favoriten und Cache gehören nicht zum Paket und bleiben beim Wechsel erhalten. Diese persönlichen Daten separat sichern. Wenn das Menü nach einem Fehler nicht mehr erreichbar ist, den Hash des Sicherungs-IPK mit `sha256sum` prüfen und bei Übereinstimmung manuell wiederherstellen
+| Feature | Description |
+| :--- | :--- |
+| ☀️ Current weather | Temperature, feels-like temperature and weather conditions |
+| 📅 Forecast | Multi-day overview and detailed day/night forecasts |
+| 🌧️ Weather details | Precipitation probability, humidity, visibility, wind and UV index |
+| 🌙 Sun & moon | Sunrise, sunset, moonrise and moonset when available |
+| 📍 Locations | Location search and quick switching between favourites |
+| 📺 TV-friendly interface | HD and Full HD layouts; display may vary with your active skin |
+| 🌍 Languages | 15 language catalogues |
+| 🔄 Online updates | Version check via GitHub, SHA-256 integrity verification and confirmation before installation |
+| 🛟 Backup & recovery | Create a backup and restore an earlier installation if necessary |
 
-```sh
-opkg --force-downgrade --force-reinstall install /etc/enigma2/speedy_OAWeather-backups/backup-*.ipk
-```
+Weather data is provided by **MSN Weather**. Availability and detail depend on the location and the data provider.
 
-## Deinstallation
+### Installation
 
-```sh
-opkg remove enigma2-plugin-extensions-speedy-oaweather
-```
+**Requirements:** Enigma2 with Python 3, an internet connection and sufficient free storage for installation and backups.
 
-Anschließend die GUI neu starten. Persönliche Daten und die letzte Sicherung bleiben erhalten.
+1. Obtain the matching `.ipk` package from the project repository.
+2. Transfer it to `/tmp` on your receiver.
+3. Install it using your image's local IPK installer, or via SSH. For example, for the initial 2.4.0 package:
 
-## GitHub und Prüfsummen
+   ```sh
+   opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.0-r0_all.ipk
+   ```
 
-Ziel ist [speedy005/speedy_OAWeather](https://github.com/speedy005/speedy_OAWeather), Branch `master`. Das Update-ZIP enthält ausschließlich neue und geänderte Dateien. Die vollständige Version 2.4.1 muss bereits im Stammverzeichnis liegen. Bei einem leeren Repository zuerst die vollständige 2.4.1 entpacken und anschließend das Update darüber entpacken. Keine vorhandenen Dateien löschen. Im zusammengeführten Verzeichnis prüft `sha256sum -c SHA256SUMS` den vollständigen Stand einschließlich beider IPKs. Die neue `version.json` zusammen mit dem Paket unter `packages/` übernehmen.
+   Use the actual filename of the package you downloaded.
 
-## Übersetzungen und Build
+4. Restart the Enigma2 GUI.
+5. Open **speedy_OAWeather** from your receiver's plugin menu and configure your location.
 
-Die 15 gettext-Kataloge umfassen Arabisch, Chinesisch (vereinfacht), Deutsch, Englisch, Finnisch, Französisch, Griechisch, Italienisch, Niederländisch, Polnisch, Russisch, Slowakisch, Tschechisch, Ukrainisch und Ungarisch. Für Ukrainisch wird auch der Sprachcode `ua` akzeptiert. Nach einem Sprachwechsel die GUI neu starten, damit auch beim Start erzeugte Auswahllisten aktualisiert werden.
+### Remote control
 
-Für den lokalen Build werden Linux, Python ab 3.9 mit Babel, dpkg-deb, ar und sha256sum benötigt. Für den Delta-Vergleich das unveränderte vollständige ZIP unter `2.4.1/speedy_OAWeather-2.4.1-GitHub.zip` ablegen. Die PO-Dateien liegen unter `locale/<Sprache>/LC_MESSAGES/`, die Vorlage unter `locale/speedy_OAWeather.pot`. Nach Änderungen an den PO-Dateien zuerst `python3 tests/languages.py --compile` ausführen.
+| Button | Action in the weather overview |
+| :--- | :--- |
+| 🔴 Red | Exit |
+| 🟢 Green | Select favourite |
+| 🟡 Yellow | Previous favourite |
+| 🔵 Blue | Next favourite |
+| OK | Show details |
+| MENU | Settings |
 
-```sh
-python3 tests/languages.py
-python3 tests/smoke.py .
-python3 tests/layout.py
-python3 packaging/build.py
-python3 tests/package.py
-sha256sum -c SHA256SUMS.txt
-```
+### Online updates
 
-Der Build erzeugt das Verzeichnis `2.4.2/`. Im GitHub-ZIP befindet sich das jeweils neu erzeugte Update-IPK zusammen mit der passenden Versionsdatei. Die Pakettests simulieren Enigma2 und den Download. Sie verwenden eine lokale Kopie mit angepassten Eigentümerrechten in einem isolierten dpkg-Verzeichnis. Die Live-Prüfung mit opkg, den Wetterdiensten und dem gewünschten Skin erfordert einen Receiver.
+From live television, open the Enigma2 extensions menu (on some openATV configurations, **long-press Blue**), then select:
 
-Lizenz GPL-3.0-or-later. Siehe COPYING und die Urheberhinweise im Quellcode.
+**speedy_OAWeather – Update → Check for updates**
+
+The 2.4.2 layout also introduces an update entry in the weather settings:
+
+**Weather overview → MENU → Online update**
+
+Updates use the repository's `master` branch and its `version.json` metadata. Confirm the offered update, allow installation to finish and restart the GUI when prompted. Backup and restore options are available in the update menu.
+
+> [!IMPORTANT]
+> Keep sufficient flash space for the update and backup. On multiboot receivers, other installed images may share the same partition. If an update fails, retain the current installation, check the free space with `df -h /` and consult the updater log. Never disable checksum or space checks.
+
+Check the pending version and known issues before installing. The 2.4.x update and layout changes are being tested on openATV 8.1; compatibility with every image and skin is not guaranteed.
+
+### Support
+
+Please include your receiver model, Enigma2 image, Python version, installed plugin version, a screenshot and the relevant error log when reporting an issue. Remove any credentials or other sensitive information first.
+
+[Project repository](https://github.com/speedy005/speedy_OAWeather) · [Issues](https://github.com/speedy005/speedy_OAWeather/issues)
+
+---
+
+<a id="deutsch"></a>
+
+## Deutsch
+
+**speedy_OAWeather** bringt eine ausführliche Wettervorhersage direkt auf deinen Enigma2-Receiver. Prüfe das aktuelle Wetter, die Aussichten für die nächsten Tage und deine Lieblingsorte — bequem vom Sofa aus mit der Fernbedienung.
+
+### Funktionen
+
+| Funktion | Beschreibung |
+| :--- | :--- |
+| ☀️ Aktuelles Wetter | Temperatur, gefühlte Temperatur und Wetterlage |
+| 📅 Vorhersage | Mehrtagesübersicht und detaillierte Tag-/Nachtvorhersagen |
+| 🌧️ Wetterdetails | Niederschlagswahrscheinlichkeit, Luftfeuchtigkeit, Sichtweite, Wind und UV-Index |
+| 🌙 Sonne & Mond | Sonnen- und Mondaufgang sowie Untergang, sofern verfügbar |
+| 📍 Standorte | Ortssuche und schneller Wechsel zwischen Favoriten |
+| 📺 TV-gerechte Oberfläche | HD- und Full-HD-Layouts; Darstellung abhängig vom aktiven Skin |
+| 🌍 Sprachen | 15 Sprachkataloge |
+| 🔄 Online-Updates | Versionsprüfung über GitHub, SHA-256-Integritätsprüfung und Bestätigung vor der Installation |
+| 🛟 Sicherung & Wiederherstellung | Sicherung erstellen und bei Bedarf eine frühere Installation wiederherstellen |
+
+Die Wetterdaten stammen von **MSN Weather**. Verfügbarkeit und Umfang hängen vom Standort und vom Datenanbieter ab.
+
+### Installation
+
+**Voraussetzungen:** Enigma2 mit Python 3, Internetverbindung und ausreichend freier Speicherplatz für die Installation sowie Sicherungen.
+
+1. Das passende `.ipk`-Paket aus dem Projekt-Repository herunterladen.
+2. Die Datei nach `/tmp` auf dem Receiver übertragen.
+3. Das Paket über die lokale IPK-Installation des Images oder per SSH installieren. Beispiel für das Erstinstallationspaket 2.4.0:
+
+   ```sh
+   opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.0-r0_all.ipk
+   ```
+
+   Den tatsächlichen Namen der heruntergeladenen Datei verwenden.
+
+4. Die Enigma2-GUI neu starten.
+5. **speedy_OAWeather** im Plugin-Menü öffnen und den gewünschten Standort einstellen.
+
+### Tastenbelegung
+
+| Taste | Funktion in der Wetterübersicht |
+| :--- | :--- |
+| 🔴 Rot | Beenden |
+| 🟢 Grün | Favorit wählen |
+| 🟡 Gelb | Voriger Favorit |
+| 🔵 Blau | Nächster Favorit |
+| OK | Details anzeigen |
+| MENU | Einstellungen |
+
+### Online-Updates
+
+Im normalen Fernsehbild das Enigma2-Erweiterungsmenü öffnen (bei manchen openATV-Tastenbelegungen **Blau lange drücken**). Anschließend:
+
+**speedy_OAWeather – Aktualisieren → Nach Updates suchen**
+
+Mit dem Layout-Update 2.4.2 kommt zusätzlich ein Zugang über die Wettereinstellungen hinzu:
+
+**Wetterübersicht → MENU → Online-Update**
+
+Der Updater verwendet den Branch `master` und die Versionsinformationen in `version.json`. Das angebotene Update bestätigen, die Installation abwarten und die GUI nach Aufforderung neu starten. Im Update-Menü stehen auch Sicherung und Wiederherstellung zur Verfügung.
+
+> [!IMPORTANT]
+> Ausreichend freien Flash-Speicher für Update und Sicherung vorhalten. Bei Multiboot können sich mehrere Images eine Partition teilen. Wenn ein Update fehlschlägt, bestehende Installation behalten, freien Speicher mit `df -h /` prüfen und das Updateprotokoll auswerten. Prüfsummen- und Speicherplatzkontrollen nicht deaktivieren.
+
+Vor der Installation bitte die angebotene Version und bekannte Probleme beachten. Die Update- und Layoutänderungen der 2.4.x-Reihe werden auf openATV 8.1 erprobt. Eine Kompatibilität mit jedem Image und Skin ist nicht gewährleistet.
+
+### Support
+
+Bei Fehlerberichten bitte Receiver-Modell, Enigma2-Image, Python-Version, installierte Plugin-Version, Screenshot und relevantes Fehlerprotokoll angeben. Zugangsdaten und andere sensible Informationen vorher entfernen.
+
+[Projekt-Repository](https://github.com/speedy005/speedy_OAWeather) · [Fehler melden](https://github.com/speedy005/speedy_OAWeather/issues)
+
+---
+
+<div align="center">
+
+**speedy_OAWeather — by speedy005**
+
+Weather data: MSN Weather · Platform: Enigma2
+
+</div>
