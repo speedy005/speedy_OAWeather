@@ -1,7 +1,7 @@
-# speedy_OAWeather 2.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.2 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 10:52+0100\n"
 "PO-Revision-Date: 2026-12-27 10:52+0100\n"
@@ -141,7 +141,7 @@ msgid "Feels like"
 msgstr "المحسوسة"
 
 msgid "Glass"
-msgstr "عدسة مكبرة"
+msgstr "تكبير"
 
 msgid "Humidity"
 msgstr "الرطوبة"
@@ -383,3 +383,15 @@ msgstr "speedy_OAWeather – المفضلة"
 msgid "speedy_OAWeather – Overview"
 msgstr "speedy_OAWeather – نظرة عامة"
 
+
+msgid "Day"
+msgstr "نهار"
+
+msgid "Night"
+msgstr "ليل"
+
+msgid "Updated"
+msgstr "آخر تحديث"
+
+msgid "Online update"
+msgstr "تحديث عبر الإنترنت"

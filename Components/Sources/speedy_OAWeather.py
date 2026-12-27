@@ -17,7 +17,7 @@ from datetime import datetime, timedelta
 from math import pi, floor, cos
 from Components.config import config
 from Components.Sources.Source import Source
-from Plugins.Extensions.speedy_OAWeather import _
+from Plugins.Extensions.speedy_OAWeather import _, temperature, weatherText
 from Plugins.Extensions.speedy_OAWeather.plugin import weatherhandler
 
 
@@ -150,18 +150,18 @@ class speedy_OAWeather(Source):
 		return str(self.getCurrentVal("isNight", "False")) == "True"
 
 	def getTemperature(self):
-		return "%s %s" % (self.getCurrentVal("temp"), self.tempunit)
+		return temperature(self.getCurrentVal("temp"), self.tempunit)
 
 	def getFeeltemp(self, full=False):
 		text = "%s " % self.feelsliketext if full else ""
-		return "%s%s %s" % (text, self.getCurrentVal("feelsLike"), self.tempunit)
+		return text + temperature(self.getCurrentVal("feelsLike"), self.tempunit)
 
 	def getHumidity(self, full=False):
 		text = "%s " % self.humiditytext if full else ""
 		return "%s%s %s" % (text, self.getCurrentVal("humidity"), "%")
 
 	def getRainText(self):
-		return self.getCurrentVal("raintext", "")
+		return weatherText(self.getCurrentVal("raintext", ""), self.tempunit)
 
 	def getWindSpeed(self):
 		windSpeed, windunit = self.getCurrentVal("windSpeed"), self.windunit
@@ -209,19 +209,19 @@ class speedy_OAWeather(Source):
 		return "%s %s" % (self.getKeyforDay("pressure", day), self.pressunit)
 
 	def getMaxTemp(self, day: int):
-		return "%s %s" % (self.getKeyforDay("maxTemp", day), self.tempunit)
+		return temperature(self.getKeyforDay("maxTemp", day), self.tempunit)
 
 	def getMinTemp(self, day: int):
-		return "%s %s" % (self.getKeyforDay("minTemp", day), self.tempunit)
+		return temperature(self.getKeyforDay("minTemp", day), self.tempunit)
 
 	def getMaxMinTemp(self, day: int):
-		return "%s / %s %s" % (self.getKeyforDay("minTemp", day), self.getKeyforDay("maxTemp", day), self.tempunit)
+		return "%s / %s" % (self.getMinTemp(day), self.getMaxTemp(day))
 
 	def getMaxFeelsLike(self, day: int):
-		return "%s %s" % (self.getKeyforDay("maxFeelsLike", day), self.tempunit)
+		return temperature(self.getKeyforDay("maxFeelsLike", day), self.tempunit)
 
 	def getMinFeelsLike(self, day: int):
-		return "%s %s" % (self.getKeyforDay("minFeelsLike", day), self.tempunit)
+		return temperature(self.getKeyforDay("minFeelsLike", day), self.tempunit)
 
 	def getMaxWindSpeed(self, day: int):
 		maxwindspeed, windunit = self.getKeyforDay("maxWindSpeed", day), self.windunit
@@ -342,15 +342,23 @@ class speedy_OAWeather(Source):
 		DD = (297.85020420 + 12.190749117502 * t) * pi / 180.0
 		return 385000.5584 - 20905.3550 * cos(GM) - 3699.1109 * cos(DD - GM) - 2955.9676 * cos(DD) - 569.9251 * cos(2.0 * GM)
 
+	def periodLabel(self, mode, day):
+		key = "daySummary0" if mode == "dayLabel" else "nightSummary0"
+		if not self.getKeyforDay(key, day, ""):
+			return ""
+		return _("Day") if mode == "dayLabel" else _("Night")
+
 	def getKeyforDay(self, key: str, day: int, default: str = _("n/a")):
 		self.debug("getKeyforDay key:%s day:%s default:%s" % (key, day, default))
 		if day == 0:
-			return self.data.get("current", {}).get(key, default) if self.data else default
+			val = self.data.get("current", {}).get(key, default) if self.data else default
 		else:
 			index = day - 1
 			val = self.data.get("forecast", {}).get(index, {}).get(key, default)
 			self.debug("getKeyforDay key:%s day:%s / val:%s" % (key, day, val))
-			return val
+		if key in ("text", "daySummary0", "daySummary1", "nightSummary0", "nightSummary1"):
+			return weatherText(val, self.tempunit)
+		return val
 
 	def destroy(self):
 		weatherhandler.onUpdate.remove(self.callbackUpdate)

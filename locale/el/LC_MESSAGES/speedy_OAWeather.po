@@ -1,7 +1,7 @@
-# speedy_OAWeather 2.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.2 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 10:52+0100\n"
 "PO-Revision-Date: 2026-12-27 10:52+0100\n"
@@ -80,7 +80,7 @@ msgid "Details"
 msgstr "Λεπτομέρειες"
 
 msgid "Details +/-"
-msgstr "Λεπτομέρειες +/-"
+msgstr "Στοιχεία +/-"
 
 msgid "Disabled"
 msgstr "Ανενεργό"
@@ -142,7 +142,7 @@ msgid "Feels like"
 msgstr "Αίσθηση"
 
 msgid "Glass"
-msgstr "Μεγεθυντικός φακός"
+msgstr "Μεγέθυνση"
 
 msgid "Humidity"
 msgstr "Υγρασία"
@@ -209,7 +209,7 @@ msgid "Precipitation"
 msgstr "Υετός"
 
 msgid "Previous favorite"
-msgstr "Προηγούμενο αγαπημένο"
+msgstr "Προηγούμενο"
 
 msgid "Refresh interval"
 msgstr "Διάστημα ενημέρωσης"
@@ -332,7 +332,7 @@ msgstr ""
 "Enigma2."
 
 msgid "View details"
-msgstr "Προβολή λεπτομερειών"
+msgstr "Λεπτομέρειες"
 
 msgid "Weather API key v2.5"
 msgstr "Κλειδί API καιρού v2.5"
@@ -388,3 +388,15 @@ msgstr "speedy_OAWeather – Αγαπημένα"
 msgid "speedy_OAWeather – Overview"
 msgstr "speedy_OAWeather – Επισκόπηση"
 
+
+msgid "Day"
+msgstr "Ημέρα"
+
+msgid "Night"
+msgstr "Νύχτα"
+
+msgid "Updated"
+msgstr "Ενημέρωση"
+
+msgid "Online update"
+msgstr "Ενημέρωση μέσω διαδικτύου"

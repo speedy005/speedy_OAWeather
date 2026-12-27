@@ -1,7 +1,7 @@
-# speedy_OAWeather 2.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.2 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 10:52+0100\n"
 "PO-Revision-Date: 2026-12-27 10:52+0100\n"
@@ -388,3 +388,15 @@ msgstr "speedy_OAWeather – Favoriten"
 msgid "speedy_OAWeather – Overview"
 msgstr "speedy_OAWeather – Übersicht"
 
+
+msgid "Day"
+msgstr "Tag"
+
+msgid "Night"
+msgstr "Nacht"
+
+msgid "Updated"
+msgstr "Aktualisiert"
+
+msgid "Online update"
+msgstr "Online-Update"

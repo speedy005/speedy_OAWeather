@@ -16,11 +16,10 @@ name = "speedy_OAWeather"
 package = "enigma2-plugin-extensions-speedy-oaweather"
 current = next(node.value.value for node in ast.parse((project / "__init__.py").read_text()).body
                if isinstance(node, ast.Assign) and node.targets[0].id == "__version__")
-artifacts = []
-for version in ("2.4.0", current):
+baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
+version = current
+with tempfile.TemporaryDirectory() as working:
     revision = version + "-r0"
-    working_dir = tempfile.TemporaryDirectory()
-    working = working_dir.name
     root = Path(working) / "root"
     base = root / "usr/lib/enigma2/python"
     plugin = base / "Plugins/Extensions" / name
@@ -77,35 +76,41 @@ Description: speedy_OAWeather weather forecasts for Enigma2
     subprocess.run(build, check=True)
     output = project / version
     output.mkdir(exist_ok=True)
-    if version != current:
-        artifact = output / ipk.name
-        shutil.copyfile(ipk, artifact)
-    else:
-        archive = output / f"{name}-{version}-GitHub.zip"
-        sources = {p.relative_to(plugin): p for p in files if plugin in p.parents}
-        sources.update({p.relative_to(base): p for p in files if plugin not in p.parents})
-        for pattern in ("locale/*.pot", "locale/*/LC_MESSAGES/*.po", "tests/*.py",
-                        "packaging/*.py", "packaging/preinst", ".gitignore", ".gitattributes", "CHANGELOG.md"):
-            for path in project.glob(pattern):
-                sources[path.relative_to(project)] = path
-        manifest = {"package": package, "version": version, "repository": "https://github.com/speedy005/speedy_OAWeather",
-                    "branch": "master",
-                    "url": "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/packages/" + ipk.name,
-                    "sha256": hashlib.sha256(ipk.read_bytes()).hexdigest()}
-        index = Path(working) / "version.json"
-        index.write_text(json.dumps(manifest, indent=2) + "\n")
-        sources[Path("version.json")] = index
-        sources[Path("packages") / ipk.name] = ipk
-        checks = []
-        with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as out:
-            for path, file in sorted(sources.items()):
-                data = file.read_bytes()
-                out.writestr(path.as_posix(), data)
-                checks.append(f"{hashlib.sha256(data).hexdigest()}  {path.as_posix()}\n")
-            out.writestr("SHA256SUMS", "".join(checks))
-        artifact = archive
-    checksum = hashlib.sha256(artifact.read_bytes()).hexdigest()
-    (output / "SHA256SUMS.txt").write_text(f"{checksum}  {artifact.name}\n")
-    artifacts.append(f"{checksum}  {version}/{artifact.name}\n")
-    working_dir.cleanup()
-(project / "SHA256SUMS.txt").write_text("".join(artifacts))
+    standalone = output / ipk.name
+    shutil.copyfile(ipk, standalone)
+    archive = output / f"{name}-{version}-GitHub-Update.zip"
+    sources = {p.relative_to(plugin): p for p in files if plugin in p.parents}
+    sources.update({p.relative_to(base): p for p in files if plugin not in p.parents})
+    for pattern in ("locale/*.pot", "locale/*/LC_MESSAGES/*.po", "tests/*.py",
+                    "packaging/*.py", "packaging/preinst", ".gitignore", ".gitattributes", "CHANGELOG.md"):
+        for path in project.glob(pattern):
+            sources[path.relative_to(project)] = path
+    manifest = {"package": package, "version": version, "repository": "https://github.com/speedy005/speedy_OAWeather",
+                "branch": "master",
+                "url": "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/packages/" + ipk.name,
+                "sha256": hashlib.sha256(ipk.read_bytes()).hexdigest()}
+    index = Path(working) / "version.json"
+    index.write_text(json.dumps(manifest, indent=2) + "\n")
+    sources[Path("version.json")] = index
+    sources[Path("packages") / ipk.name] = ipk
+    with zipfile.ZipFile(baseline) as previous:
+        old = {key: previous.read(key) for key in previous.namelist()}
+    if json.loads(old["version.json"])["version"] != "2.4.1":
+        raise ValueError("Expected the original 2.4.1 GitHub ZIP")
+    release = {path.as_posix(): file.read_bytes() for path, file in sources.items()}
+    for key, data in old.items():
+        if key.startswith("packages/"):
+            release.setdefault(key, data)
+    if set(old) - set(release) - {"SHA256SUMS"}:
+        raise ValueError("A delta ZIP cannot remove files")
+    release["SHA256SUMS"] = "".join(
+        f"{hashlib.sha256(data).hexdigest()}  {path}\n"
+        for path, data in sorted(release.items())).encode()
+    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as out:
+        for path, data in sorted(release.items()):
+            if old.get(path) != data:
+                out.writestr(path, data)
+    sums = "".join(f"{hashlib.sha256(artifact.read_bytes()).hexdigest()}  {artifact.name}\n"
+                   for artifact in (standalone, archive))
+    (output / "SHA256SUMS.txt").write_text(sums)
+    (project / "SHA256SUMS.txt").write_text(sums.replace("  ", f"  {version}/"))

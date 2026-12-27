@@ -125,7 +125,17 @@ with tempfile.TemporaryDirectory() as temp:
                 if src.startswith("session."):
                     assert src == "session." + name
     h = p.weatherhandler
-    p.speedy_OAWeatherSettingsView(session)
+    setup = p.speedy_OAWeatherSettingsView(session)
+    setup["config"] = NS(getCurrent=lambda: ("Online update", settings.onlineUpdate))
+    setup.keySelect()
+    assert session.openWithCallback.call_args.kwargs["list"][0][1] == "check"
+    for width, height in ((1280, 720), (1920, 1080)):
+        p.getDesktop.return_value.size.return_value = NS(width=lambda: width, height=lambda: height)
+        xml = ET.fromstring(p.weatherhelper.loadSkin(name + "Overview"))
+        assert xml.get("size") == f"{width},{height}"
+        for node in xml.iter():
+            if node.get("pixmap"):
+                assert Path(node.get("pixmap")).is_file()
     overview = p.speedy_OAWeatherOverview(session)
     detail = p.speedy_OAWeatherDetailview(session, h.currLocation)
     assert detail.nightSwitch("32", True) == "31"
@@ -172,6 +182,24 @@ with tempfile.TemporaryDirectory() as temp:
     detail.prevDay()
     assert detail.currdaydelta == 0 and detail.updateSkinList.call_count == 2
     source = session.screen[name]
+    h.writeData({"current": {"temp": "5° Grad", "feelsLike": "-2°"}, "tempunit": "Grad",
+                 "forecast": {0: {"daySummary0": "5 Grad", "nightSummary0": "−2° Grad",
+                                  "minTemp": -2, "maxTemp": "5 °C"}}})
+    assert source.getTemperature() == "5 °C" and source.getFeeltemp() == "-2 °C"
+    assert source.getMaxMinTemp(1) == "-2 °C / 5 °C"
+    assert source.getKeyforDay("nightSummary0", 1) == "−2 °C"
+    assert package.temperature(0, "Fahrenheit") == "0 °F"
+    assert package.weatherText("5° Grad, 23 °F, 5 °C", "°C") == "5 °C, 23 °F, 5 °C"
+    for code in "ar cs de el en fi fr hu it nl pl ru sk uk zh".split():
+        sys.modules["Components.Language"].language.getLanguage.return_value = code
+        package.localeInit()
+        for phase in ("Day", "Night"):
+            label = convert(phase.lower() + "Label,day1")
+            label.source = source
+            assert label.text == package._(phase)
+            assert source.periodLabel(label.mode, 2) == ""
+    sys.modules["Components.Language"].language.getLanguage.return_value = "en"
+    package.localeInit()
     h.writeData({"current": {"temp": 7, "isNight": True, "yahooCode": "32"}, "tempunit": "°C"})
     temp_label = convert("temperature_current")
     temp_label.source = source

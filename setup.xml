@@ -15,5 +15,6 @@
 			<item level="0" text="Cache data" description="Select this option to save that last obtained weather data locally. This is used to initialize the data immediately after restart while updated data is being fetched.">config.plugins.speedy_OAWeather.cachedata</item>
 			<item level="0" text="Enable Debug" description="Select 'Yes' to enable add debug output to log.">config.plugins.speedy_OAWeather.debug</item>
 		</if>
+		<item level="0" text="Online update" description="Check for updates">config.plugins.speedy_OAWeather.onlineUpdate</item>
 	</setup>
 </setupxml>

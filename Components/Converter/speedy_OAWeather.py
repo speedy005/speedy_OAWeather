@@ -76,6 +76,8 @@ class speedy_OAWeather(Converter, object):
 		if self.mode:
 			try:
 				if self.index is not None:
+					if self.mode in ("dayLabel", "nightLabel"):
+						return self.source.periodLabel(self.mode, self.index)
 					if self.mode == "pressure_average":
 						return self.source.getAveragePressure(self.index)
 					elif self.mode == "temperature_high":

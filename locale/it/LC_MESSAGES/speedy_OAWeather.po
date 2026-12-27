@@ -1,7 +1,7 @@
-# speedy_OAWeather 2.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.2 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.2\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 10:52+0100\n"
 "PO-Revision-Date: 2026-12-27 10:52+0100\n"
@@ -209,7 +209,7 @@ msgid "Precipitation"
 msgstr "Precipitazioni"
 
 msgid "Previous favorite"
-msgstr "Preferito precedente"
+msgstr "Preferito prec."
 
 msgid "Refresh interval"
 msgstr "Intervallo di aggiornamento"
@@ -390,3 +390,15 @@ msgstr "speedy_OAWeather – Preferiti"
 msgid "speedy_OAWeather – Overview"
 msgstr "speedy_OAWeather – Panoramica"
 
+
+msgid "Day"
+msgstr "Giorno"
+
+msgid "Night"
+msgstr "Notte"
+
+msgid "Updated"
+msgstr "Aggiornato"
+
+msgid "Online update"
+msgstr "Aggiornamento online"

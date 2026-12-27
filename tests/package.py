@@ -19,9 +19,14 @@ def snapshot(folder):
 
 project = Path(__file__).resolve().parents[1]
 other = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else None
-ipk = project / "2.4.0/enigma2-plugin-extensions-speedy-oaweather_2.4.0-r0_all.ipk"
-package = subprocess.check_output(["dpkg-deb", "-f", ipk, "Package"], text=True).strip()
+baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
+release = project / "2.4.2"
+package = "enigma2-plugin-extensions-speedy-oaweather"
 with tempfile.TemporaryDirectory() as work:
+    repo = Path(work) / "repo"
+    with zipfile.ZipFile(baseline) as archive:
+        archive.extractall(repo)
+    ipk = repo / "packages" / (package + "_2.4.1-r0_all.ipk")
     root = Path(work) / "receiver"
     db = root / "var/lib/dpkg"
     db.mkdir(parents=True)
@@ -59,15 +64,19 @@ with tempfile.TemporaryDirectory() as work:
     (tools / "Weatherinfo.py").touch()
     before = snapshot(base)
     repo = Path(work) / "repo"
-    with zipfile.ZipFile(next((project / "2.4.1").glob("*GitHub.zip"))) as archive:
+    with zipfile.ZipFile(next(release.glob("*GitHub-Update.zip"))) as archive:
+        for path in archive.namelist():
+            assert not (repo / path).exists() or archive.read(path) != (repo / path).read_bytes(), path
         assert archive.testzip() is None
         assert all("optional" not in p.split("/") for p in archive.namelist())
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
     metadata = json.loads((repo / "version.json").read_text())
     url = "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/"
-    assert metadata["branch"] == "master" and metadata["version"] == "2.4.1"
-    assert metadata["url"] == url + "packages/" + package + "_2.4.1-r0_all.ipk"
+    assert metadata["branch"] == "master" and metadata["version"] == "2.4.2"
+    assert metadata["url"] == url + "packages/" + package + "_2.4.2-r0_all.ipk"
+    new_ipk = next(release.glob("*.ipk"))
+    assert new_ipk.read_bytes() == (repo / "packages" / new_ipk.name).read_bytes()
     payload = snapshot(raw / "usr/lib/enigma2/python")
     assert len(payload) == 119 and before.keys().isdisjoint(payload)
     assert not any("optional" in p.parts for p in payload)
@@ -88,7 +97,8 @@ with tempfile.TemporaryDirectory() as work:
 
     def load_updater(expected):
         assert f'__version__ = "{expected}"' in (target / "__init__.py").read_text()
-        subprocess.run([sys.executable, project / "tests/smoke.py", target], check=True)
+        if expected == "2.4.2":
+            subprocess.run([sys.executable, project / "tests/smoke.py", target], check=True)
         pkg = types.ModuleType("fixture")
         pkg.__version__ = expected
         pkg._ = str
@@ -106,7 +116,7 @@ with tempfile.TemporaryDirectory() as work:
     for _ in range(2):
         subprocess.run(manager + ["-i", test_ipk], check=True)
         assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.0")
+    u = load_updater("2.4.1")
     assert u.check() == metadata and u.version("2.4.10") > u.version("2.4.9")
     with patch.object(u, "fetch", side_effect=u.HTTPError(url, 404, "Not Found", {}, None)):
         assert u.run("check") == "No data available."
@@ -138,7 +148,7 @@ with tempfile.TemporaryDirectory() as work:
         assert "failed" in u.update(metadata)
         assert snapshot(base) == {**before, **payload}
     u.run("update", metadata)
-    v = load_updater("2.4.1")
+    v = load_updater("2.4.2")
     assert v.check() is None
     v.run("restore")
     assert snapshot(base) == {**before, **payload}

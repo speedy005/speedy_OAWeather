@@ -23,10 +23,10 @@ from time import time
 from xml.etree.ElementTree import parse, tostring
 from twisted.internet.reactor import callInThread
 
-from enigma import addFont, eTimer
+from enigma import addFont, eTimer, getDesktop
 
 from Components.ActionMap import ActionMap, HelpableActionMap
-from Components.config import ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigText, ConfigYesNo, config
+from Components.config import ConfigNothing, ConfigSelection, ConfigSelectionNumber, ConfigSubsection, ConfigText, ConfigYesNo, config
 from Components.Label import Label
 from Components.Pixmap import Pixmap
 from Components.Sources.List import List
@@ -41,7 +41,7 @@ from Tools.Directories import SCOPE_CONFIG, SCOPE_FONTS, SCOPE_PLUGINS, SCOPE_SK
 from Tools.LoadPixmap import LoadPixmap
 from Tools.Weatherinfo import Weatherinfo
 
-from . import PluginLanguageDomain as MODULE_NAME, _, __version__
+from . import PluginLanguageDomain as MODULE_NAME, _, __version__, temperature, weatherText
 
 
 class speedy_OAWeatherHelper():
@@ -93,9 +93,11 @@ class speedy_OAWeatherHelper():
 			config.plugins.speedy_OAWeather.weathercity.save()
 
 	def loadSkin(self, skinName=""):
-		params = {"picpath": join(PLUGINPATH, "Images")}
+		params = {"picpath": join(PLUGINPATH, "Images"), "iconpath": join(PLUGINPATH, "Icons")}
 		skintext = ""
-		xml = parse(join(PLUGINPATH, "skin.xml")).getroot()
+		desktop = getDesktop(0).size()
+		filename = "skin_FHD.xml" if (desktop.width(), desktop.height()) == (1920, 1080) else "skin.xml"
+		xml = parse(join(PLUGINPATH, filename)).getroot()
 		for screen in xml.findall('screen'):
 			if screen.get("name") == skinName:
 				for element in screen.iter():
@@ -140,6 +142,7 @@ config.plugins.speedy_OAWeather.tempUnit = ConfigSelection(default="Celsius", ch
 config.plugins.speedy_OAWeather.windspeedMetricUnit = ConfigSelection(default="km/h", choices=[("km/h", _("km/h")), ("m/s", _("m/s"))])
 config.plugins.speedy_OAWeather.trendarrows = ConfigSelection(default=1, choices=[(0, _("Disabled")), (1, "▲▼"), (2, "∆∇"), (3, "↑↓"), (4, "↥↧"), (5, "⇧⇩"), (6, "⇑⇓"), (7, "∧∨"), (8, "<>"), (9, "+-")])
 config.plugins.speedy_OAWeather.weatherservice = ConfigSelection(default="MSN", choices=[("MSN", _("MSN weather")), ("OpenMeteo", _("Open-Meteo Wetter")), ("OpenWeather", _("OpenWeatherMap"))])
+config.plugins.speedy_OAWeather.onlineUpdate = ConfigNothing()
 config.plugins.speedy_OAWeather.debug = ConfigYesNo(default=False)
 
 CACHEFILE = resolveFilename(SCOPE_CONFIG, "speedy_OAWeather.dat")
@@ -166,6 +169,11 @@ class speedy_OAWeatherSettingsView(Setup):
 		self.old_weatherlocation = config.plugins.speedy_OAWeather.weatherlocation.value
 
 	def keySelect(self):
+		current = self["config"].getCurrent()
+		if current and len(current) > 1 and current[1] is config.plugins.speedy_OAWeather.onlineUpdate:
+			from .updater import menu
+			menu(self.session)
+			return
 		if self.getCurrentItem() == config.plugins.speedy_OAWeather.weatherlocation.value:
 			self.session.openWithCallback(self.returnKeySelect, speedy_OAWeatherFavorites)
 		else:
@@ -193,7 +201,7 @@ class speedy_OAWeatherSettingsView(Setup):
 
 	def keyYellow(self, SAVE=False):
 		for x in self["config"].list:
-			if len(x) > 1:
+			if len(x) > 1 and x[1] is not config.plugins.speedy_OAWeather.onlineUpdate:
 				self.setInputToDefault(x[1], SAVE)
 		self.setInputToDefault(config.plugins.speedy_OAWeather.weatherlocation, SAVE)
 		if self.session:
@@ -392,7 +400,7 @@ class speedy_OAWeatherOverview(Screen):
 		self.title = f"{MODULE_NAME} – {_('Overview')}"
 		self["version"] = StaticText(f"{MODULE_NAME} {__version__}")
 		self["statustext"] = StaticText()
-		self["update"] = Label(_("Update"))
+		self["update"] = Label(_("Updated"))
 		self["current"] = Label(_("Current Weather"))
 		self["today"] = StaticText(_("Today"))
 		self["key_red"] = StaticText(_("Exit"))
@@ -446,7 +454,7 @@ class speedy_OAWeatherOverview(Screen):
 			lowTemp = item.get("minTemp", "")
 			highTemp = item.get("maxTemp", "")
 			text = item.get("text", "")
-			self[f"weekday{day}_temp"].text = "%s %s|%s %s\n%s" % (highTemp, tempunit, lowTemp, tempunit, text)
+			self[f"weekday{day}_temp"].text = "%s | %s\n%s" % (temperature(highTemp, tempunit), temperature(lowTemp, tempunit), weatherText(text, tempunit))
 
 	def keyOk(self):
 		if weatherhelper.favoriteList and weatherhandler.WI.get_data_ready():
@@ -535,7 +543,7 @@ class speedy_OAWeatherDetailview(Screen):
 		self.title = f"{MODULE_NAME} – {_('Details')}"
 		self["version"] = StaticText(f"{MODULE_NAME} {__version__}")
 		self["detailList"] = List()
-		self["update"] = Label(_("Update"))
+		self["update"] = Label(_("Updated"))
 		self["currdatetime"] = Label(self.currdatehour.strftime("%a %d %b"))
 		self["sunrise"] = StaticText(self.na)
 		self["sunset"] = StaticText(self.na)
@@ -607,7 +615,7 @@ class speedy_OAWeatherDetailview(Screen):
 			hourData = self.dayList[self.currdaydelta]
 			skinList = []
 			for hour in hourData:  # add set of icons to each hourly-entry
-				skinList.append(tuple(hour + iconpix))
+				skinList.append(tuple(hour[:11] + [weatherText(hour[11]), weatherText(hour[12])] + hour[13:] + iconpix))
 			found, index = False, 0
 			if weatherService == "OpenMeteo":  # remain at current index
 				found, index = True, self["detailList"].index
