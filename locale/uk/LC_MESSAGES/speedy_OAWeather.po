@@ -1,0 +1,387 @@
+# speedy_OAWeather 2.4 — GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 10:52+0100\n"
+"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"Last-Translator: speedy_OAWeather\n"
+"Language: uk\n"
+"Language-Team: uk\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#, python-format
+msgid "%d Minutes"
+msgstr "%d хв"
+
+msgid "Add"
+msgstr "Додати"
+
+msgid "Backup restored. Restart Enigma2."
+msgstr "Копію відновлено. Перезапустіть Enigma2."
+
+msgid "Backup saved."
+msgstr "Копію збережено."
+
+msgid "Cache data"
+msgstr "Кешувати дані"
+
+msgid "Celsius"
+msgstr "Цельсій"
+
+msgid "Check for updates"
+msgstr "Перевірити оновлення"
+
+msgid ""
+"Choose the icon set. You need to create an additional set here: "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+msgstr ""
+"Виберіть піктограми. Додаткові набори створіть у "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+
+msgid ""
+"Choose whether the 'night switch' should be activated or not. Some icons "
+"are then displayed as night icons with moon."
+msgstr "Уночі показувати деякі піктограми з місяцем."
+
+msgid "Chose favorite"
+msgstr "Вибрати з обраного"
+
+#, python-format
+msgid "City '%s' not found! Please try another wording."
+msgstr "Місто «%s» не знайдено. Спробуйте інше написання."
+
+msgid "Create backup"
+msgstr "Створити резервну копію"
+
+msgid "Current Weather"
+msgstr "Погода зараз"
+
+msgid "Day +/-"
+msgstr "День +/-"
+
+msgid "Default"
+msgstr "Типово"
+
+msgid "Defaults"
+msgstr "Типові значення"
+
+msgid "Delete"
+msgstr "Видалити"
+
+msgid "Detail level in detail view"
+msgstr "Рівень деталізації"
+
+msgid "Details"
+msgstr "Подробиці"
+
+msgid "Details +/-"
+msgstr "Подробиці +/-"
+
+msgid "Disabled"
+msgstr "Вимкнено"
+
+#, python-format
+msgid ""
+"Do you really want do delete favorite\n"
+"'%s'?"
+msgstr "Видалити «%s» з обраного?"
+
+msgid "Do you really want do exit without saving your modified favorite list?"
+msgstr "Вийти без збереження змін в обраному?"
+
+msgid "East"
+msgstr "Схід"
+
+msgid "Edit"
+msgstr "Змінити"
+
+msgid "Enable Debug"
+msgstr "Увімкнути налагодження"
+
+msgid "Enabled"
+msgstr "Увімкнено"
+
+msgid ""
+"Enter a personalized API key v2.5 for use with OpenWeatherMap "
+"(https://openweathermap.org/)."
+msgstr "Введіть особистий ключ OpenWeatherMap v2.5 (https://openweathermap.org/)."
+
+msgid ""
+"Enter the location for your weather forecasts. To include your location, "
+"expand your favorites list with 'Manage your favorites'."
+msgstr ""
+"Виберіть місце прогнозу. Нові місця додайте в розділі «Керування обраними"
+" місцями»."
+
+msgid "Error getting City ID"
+msgstr "Помилка отримання ID міста"
+
+msgid "Error in Weatherinfo"
+msgstr "Помилка Weatherinfo"
+
+msgid "Exit"
+msgstr "Вихід"
+
+msgid "Fahrenheit"
+msgstr "Фаренгейт"
+
+msgid "Favorites"
+msgstr "Обране"
+
+msgid "Favorites have been successfully saved!"
+msgstr "Обране збережено!"
+
+msgid "Feels like"
+msgstr "Відчувається як"
+
+msgid "Glass"
+msgstr "Лупа"
+
+msgid "Humidity"
+msgstr "Вологість"
+
+#, python-format
+msgid "Install version %s?"
+msgstr "Встановити версію %s?"
+
+msgid "Installation complete. Restart Enigma2."
+msgstr "Встановлення завершено. Перезапустіть Enigma2."
+
+msgid "Less details / Larger font"
+msgstr "Менше даних / більший шрифт"
+
+msgid "MSN weather"
+msgstr "MSN"
+
+msgid "Manage favorites"
+msgstr "Керування обраним"
+
+msgid "Manage your favorites"
+msgstr "Керування обраними місцями"
+
+msgid "Metric unit for wind speed"
+msgstr "Метрична одиниця швидкості вітру"
+
+msgid "More Details / Smaller font"
+msgstr "Більше даних / менший шрифт"
+
+msgid "Next favorite"
+msgstr "Наступне місце"
+
+msgid "No data available for this period."
+msgstr "Немає даних за цей період."
+
+msgid "No data available."
+msgstr "Даних немає."
+
+msgid "No update available."
+msgstr "Оновлень немає."
+
+msgid "North"
+msgstr "Північ"
+
+msgid "Northeast"
+msgstr "Північний схід"
+
+msgid "Northwest"
+msgstr "Північний захід"
+
+msgid "Open-Meteo Wetter"
+msgstr "Open-Meteo"
+
+msgid "OpenWeatherMap"
+msgstr "OpenWeatherMap"
+
+msgid "Operation failed. Check the log."
+msgstr "Операція не вдалася. Перевірте журнал."
+
+msgid "Overview"
+msgstr "Огляд"
+
+msgid "Precipitation"
+msgstr "Опади"
+
+msgid "Previous favorite"
+msgstr "Попереднє місце"
+
+msgid "Refresh interval"
+msgstr "Інтервал оновлення"
+
+msgid "Restart Enigma2."
+msgstr "Перезапустіть Enigma2."
+
+msgid "Restore backup"
+msgstr "Відновити копію"
+
+msgid "Restore the last backup?"
+msgstr "Відновити останню копію?"
+
+msgid "Save"
+msgstr "Зберегти"
+
+msgid "Search for your city"
+msgstr "Знайти місто"
+
+msgid "Select 'Yes' to enable add debug output to log."
+msgstr "Виберіть «Так», щоб записувати додаткову діагностику в журнал."
+
+msgid "Select 'Yes' to enable the addition of Weather."
+msgstr "Виберіть «Так», щоб увімкнути показ погоди."
+
+msgid "Select desired location"
+msgstr "Виберіть потрібне місце"
+
+msgid ""
+"Select the detail level in the detail view. You have the choice between a"
+" comprehensive presentation in a smaller font and a reduced presentation "
+"with a larger font."
+msgstr "Більше даних дрібним шрифтом або менше даних великим шрифтом."
+
+msgid ""
+"Select the metric unit for wind speed to be used for wind displays. This "
+"has no effect on the imperial unit 'mph'."
+msgstr "Виберіть метричну одиницю швидкості вітру. На mph це не впливає."
+
+msgid "Select the preferred weather service to supply the weather information."
+msgstr "Виберіть постачальника погодних даних."
+
+msgid "Select the temperature unit to be used for temperature displays."
+msgstr "Виберіть одиницю відображення температури."
+
+msgid ""
+"Select this option to save that last obtained weather data locally. This "
+"is used to initialize the data immediately after restart while updated "
+"data is being fetched."
+msgstr ""
+"Зберігати останні дані локально й показувати їх після перезапуску до "
+"оновлення."
+
+msgid "Select your location"
+msgstr "Виберіть своє місце"
+
+msgid "Set default values"
+msgstr "Відновити типові значення"
+
+msgid "Settings"
+msgstr "Налаштування"
+
+msgid "Show Weather Forecast"
+msgstr "Показати прогноз погоди"
+
+msgid "Show trend arrows for moon data"
+msgstr "Стрілки для даних Місяця"
+
+msgid ""
+"Show trend arrows for moon illumination and moon distance to see the "
+"current trend of the data."
+msgstr "Показувати зміни освітленості Місяця та відстані до нього."
+
+msgid "South"
+msgstr "Південь"
+
+msgid "Southeast"
+msgstr "Південний схід"
+
+msgid "Southwest"
+msgstr "Південний захід"
+
+msgid ""
+"Specify how often Weather retrieves its data from the server. 'Once' "
+"means the data will loaded only once after a GUI or system start."
+msgstr ""
+"Виберіть частоту. «Один раз» завантажує дані лише під час запуску "
+"інтерфейсу або системи."
+
+msgid "Temperature unit"
+msgstr "Одиниця температури"
+
+msgid ""
+"The API key for OpenWeatherMap is not defined or invalid.\n"
+"Please verify your input data.\n"
+"Otherwise your settings won't be saved."
+msgstr ""
+"Ключ OpenWeatherMap відсутній або хибний.\n"
+"Перевірте введені дані.\n"
+"Інакше налаштування не збережуться."
+
+msgid "The city name is too short. More than 2 characters are needed for search."
+msgstr "Для пошуку введіть щонайменше три символи."
+
+#, python-format
+msgid ""
+"The favorite '%s' corresponds to the set weather city name and therefore "
+"cannot be deleted."
+msgstr "Не можна видалити «%s», бо це поточне місце прогнозу."
+
+msgid "Today"
+msgstr "Сьогодні"
+
+msgid "Update"
+msgstr "Оновити"
+
+msgid "Update failed. Backup restored. Restart Enigma2."
+msgstr "Оновлення не вдалося. Копію відновлено. Перезапустіть Enigma2."
+
+msgid "View details"
+msgstr "Докладніше"
+
+msgid "Weather API key v2.5"
+msgstr "Ключ API погоди v2.5"
+
+msgid "Weather Settings Actions"
+msgstr "Дії в налаштуваннях погоди"
+
+msgid "Weather city name"
+msgstr "Місто для прогнозу"
+
+msgid "Weather cityname (at least 3 letters):"
+msgstr "Місто (щонайменше 3 літери):"
+
+msgid "Weather icon night switch"
+msgstr "Нічні піктограми"
+
+msgid "Weather icon set"
+msgstr "Набір піктограм погоди"
+
+msgid "Weather service"
+msgstr "Служба погоди"
+
+msgid "Weather settings"
+msgstr "Налаштування погоди"
+
+msgid "West"
+msgstr "Захід"
+
+msgid "by Mr.Servo & jbleyel"
+msgstr "автори Mr.Servo & jbleyel"
+
+msgid "design by stein17"
+msgstr "дизайн stein17"
+
+msgid "km/h"
+msgstr "км/год"
+
+msgid "m/s"
+msgstr "м/с"
+
+msgid "n/a"
+msgstr "н/д"
+
+msgid "speedy_OAWeather – Detailframe"
+msgstr "speedy_OAWeather – Подробиці"
+
+msgid "speedy_OAWeather – Detailview"
+msgstr "speedy_OAWeather – Подробиці"
+
+msgid "speedy_OAWeather – Favorites"
+msgstr "speedy_OAWeather – Обране"
+
+msgid "speedy_OAWeather – Overview"
+msgstr "speedy_OAWeather – Огляд"
+

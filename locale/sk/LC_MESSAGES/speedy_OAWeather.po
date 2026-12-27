@@ -1,0 +1,384 @@
+# speedy_OAWeather 2.4 — GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 10:52+0100\n"
+"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"Last-Translator: speedy_OAWeather\n"
+"Language: sk\n"
+"Language-Team: sk\n"
+"Plural-Forms: nplurals=3; plural=((n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#, python-format
+msgid "%d Minutes"
+msgstr "%d min"
+
+msgid "Add"
+msgstr "Pridať"
+
+msgid "Backup restored. Restart Enigma2."
+msgstr "Záloha obnovená. Reštartujte Enigma2."
+
+msgid "Backup saved."
+msgstr "Záloha uložená."
+
+msgid "Cache data"
+msgstr "Ukladať údaje do vyrovnávacej pamäte"
+
+msgid "Celsius"
+msgstr "Celsius"
+
+msgid "Check for updates"
+msgstr "Vyhľadať aktualizácie"
+
+msgid ""
+"Choose the icon set. You need to create an additional set here: "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+msgstr ""
+"Vyberte ikony. Ďalšie súpravy vytvorte v "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+
+msgid ""
+"Choose whether the 'night switch' should be activated or not. Some icons "
+"are then displayed as night icons with moon."
+msgstr "V noci zobrazovať niektoré ikony s mesiacom."
+
+msgid "Chose favorite"
+msgstr "Vybrať obľúbené"
+
+#, python-format
+msgid "City '%s' not found! Please try another wording."
+msgstr "Mesto „%s“ sa nenašlo. Skúste iný zápis."
+
+msgid "Create backup"
+msgstr "Vytvoriť zálohu"
+
+msgid "Current Weather"
+msgstr "Aktuálne počasie"
+
+msgid "Day +/-"
+msgstr "Deň +/-"
+
+msgid "Default"
+msgstr "Predvolené"
+
+msgid "Defaults"
+msgstr "Predvolené hodnoty"
+
+msgid "Delete"
+msgstr "Odstrániť"
+
+msgid "Detail level in detail view"
+msgstr "Úroveň podrobností"
+
+msgid "Details"
+msgstr "Podrobnosti"
+
+msgid "Details +/-"
+msgstr "Podrobnosti +/-"
+
+msgid "Disabled"
+msgstr "Vypnuté"
+
+#, python-format
+msgid ""
+"Do you really want do delete favorite\n"
+"'%s'?"
+msgstr "Odstrániť obľúbené miesto „%s“?"
+
+msgid "Do you really want do exit without saving your modified favorite list?"
+msgstr "Ukončiť bez uloženia zmien obľúbených miest?"
+
+msgid "East"
+msgstr "Východ"
+
+msgid "Edit"
+msgstr "Upraviť"
+
+msgid "Enable Debug"
+msgstr "Zapnúť ladenie"
+
+msgid "Enabled"
+msgstr "Zapnuté"
+
+msgid ""
+"Enter a personalized API key v2.5 for use with OpenWeatherMap "
+"(https://openweathermap.org/)."
+msgstr "Zadajte osobný kľúč OpenWeatherMap v2.5 (https://openweathermap.org/)."
+
+msgid ""
+"Enter the location for your weather forecasts. To include your location, "
+"expand your favorites list with 'Manage your favorites'."
+msgstr ""
+"Vyberte miesto predpovede. Ďalšie pridajte cez „Spravovať obľúbené "
+"miesta“."
+
+msgid "Error getting City ID"
+msgstr "Chyba pri získavaní ID mesta"
+
+msgid "Error in Weatherinfo"
+msgstr "Chyba modulu Weatherinfo"
+
+msgid "Exit"
+msgstr "Koniec"
+
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+msgid "Favorites"
+msgstr "Obľúbené"
+
+msgid "Favorites have been successfully saved!"
+msgstr "Obľúbené miesta uložené!"
+
+msgid "Feels like"
+msgstr "Pocitovo"
+
+msgid "Glass"
+msgstr "Lupa"
+
+msgid "Humidity"
+msgstr "Vlhkosť"
+
+#, python-format
+msgid "Install version %s?"
+msgstr "Nainštalovať verziu %s?"
+
+msgid "Installation complete. Restart Enigma2."
+msgstr "Inštalácia dokončená. Reštartujte Enigma2."
+
+msgid "Less details / Larger font"
+msgstr "Menej údajov / väčšie písmo"
+
+msgid "MSN weather"
+msgstr "MSN"
+
+msgid "Manage favorites"
+msgstr "Správa obľúbených"
+
+msgid "Manage your favorites"
+msgstr "Spravovať obľúbené miesta"
+
+msgid "Metric unit for wind speed"
+msgstr "Metrická jednotka rýchlosti vetra"
+
+msgid "More Details / Smaller font"
+msgstr "Viac údajov / menšie písmo"
+
+msgid "Next favorite"
+msgstr "Ďalšie miesto"
+
+msgid "No data available for this period."
+msgstr "Pre toto obdobie nie sú údaje."
+
+msgid "No data available."
+msgstr "Údaje nie sú dostupné."
+
+msgid "No update available."
+msgstr "Aktualizácia nie je dostupná."
+
+msgid "North"
+msgstr "Sever"
+
+msgid "Northeast"
+msgstr "Severovýchod"
+
+msgid "Northwest"
+msgstr "Severozápad"
+
+msgid "Open-Meteo Wetter"
+msgstr "Open-Meteo"
+
+msgid "OpenWeatherMap"
+msgstr "OpenWeatherMap"
+
+msgid "Operation failed. Check the log."
+msgstr "Operácia zlyhala. Skontrolujte denník."
+
+msgid "Overview"
+msgstr "Prehľad"
+
+msgid "Precipitation"
+msgstr "Zrážky"
+
+msgid "Previous favorite"
+msgstr "Predošlé miesto"
+
+msgid "Refresh interval"
+msgstr "Interval aktualizácie"
+
+msgid "Restart Enigma2."
+msgstr "Reštartujte Enigma2."
+
+msgid "Restore backup"
+msgstr "Obnoviť zálohu"
+
+msgid "Restore the last backup?"
+msgstr "Obnoviť poslednú zálohu?"
+
+msgid "Save"
+msgstr "Uložiť"
+
+msgid "Search for your city"
+msgstr "Nájsť mesto"
+
+msgid "Select 'Yes' to enable add debug output to log."
+msgstr "Výberom „Áno“ zapnete ďalšie diagnostické záznamy."
+
+msgid "Select 'Yes' to enable the addition of Weather."
+msgstr "Výberom „Áno“ zapnete počasie."
+
+msgid "Select desired location"
+msgstr "Vybrať požadované miesto"
+
+msgid ""
+"Select the detail level in the detail view. You have the choice between a"
+" comprehensive presentation in a smaller font and a reduced presentation "
+"with a larger font."
+msgstr "Zobrazte viac údajov menším písmom alebo menej údajov väčším písmom."
+
+msgid ""
+"Select the metric unit for wind speed to be used for wind displays. This "
+"has no effect on the imperial unit 'mph'."
+msgstr "Vyberte metrickú jednotku rýchlosti vetra. Na mph to nemá vplyv."
+
+msgid "Select the preferred weather service to supply the weather information."
+msgstr "Vyberte poskytovateľa údajov o počasí."
+
+msgid "Select the temperature unit to be used for temperature displays."
+msgstr "Vyberte jednotku na zobrazenie teploty."
+
+msgid ""
+"Select this option to save that last obtained weather data locally. This "
+"is used to initialize the data immediately after restart while updated "
+"data is being fetched."
+msgstr "Uložiť posledné údaje lokálne a po reštarte ich zobraziť do aktualizácie."
+
+msgid "Select your location"
+msgstr "Vyberte svoje miesto"
+
+msgid "Set default values"
+msgstr "Obnoviť predvolené hodnoty"
+
+msgid "Settings"
+msgstr "Nastavenia"
+
+msgid "Show Weather Forecast"
+msgstr "Zobraziť predpoveď počasia"
+
+msgid "Show trend arrows for moon data"
+msgstr "Šípky vývoja údajov o Mesiaci"
+
+msgid ""
+"Show trend arrows for moon illumination and moon distance to see the "
+"current trend of the data."
+msgstr "Zobraziť vývoj osvetlenia a vzdialenosti Mesiaca."
+
+msgid "South"
+msgstr "Juh"
+
+msgid "Southeast"
+msgstr "Juhovýchod"
+
+msgid "Southwest"
+msgstr "Juhozápad"
+
+msgid ""
+"Specify how often Weather retrieves its data from the server. 'Once' "
+"means the data will loaded only once after a GUI or system start."
+msgstr ""
+"Vyberte frekvenciu. „Raz“ načíta údaje iba po spustení rozhrania alebo "
+"systému."
+
+msgid "Temperature unit"
+msgstr "Jednotka teploty"
+
+msgid ""
+"The API key for OpenWeatherMap is not defined or invalid.\n"
+"Please verify your input data.\n"
+"Otherwise your settings won't be saved."
+msgstr ""
+"Kľúč OpenWeatherMap chýba alebo je neplatný.\n"
+"Skontrolujte zadané údaje.\n"
+"Inak sa nastavenia neuložia."
+
+msgid "The city name is too short. More than 2 characters are needed for search."
+msgstr "Na vyhľadávanie zadajte aspoň tri znaky."
+
+#, python-format
+msgid ""
+"The favorite '%s' corresponds to the set weather city name and therefore "
+"cannot be deleted."
+msgstr "„%s“ je aktívne miesto a nemožno ho odstrániť."
+
+msgid "Today"
+msgstr "Dnes"
+
+msgid "Update"
+msgstr "Aktualizovať"
+
+msgid "Update failed. Backup restored. Restart Enigma2."
+msgstr "Aktualizácia zlyhala. Záloha obnovená. Reštartujte Enigma2."
+
+msgid "View details"
+msgstr "Zobraziť podrobnosti"
+
+msgid "Weather API key v2.5"
+msgstr "Kľúč API počasia v2.5"
+
+msgid "Weather Settings Actions"
+msgstr "Akcie nastavení počasia"
+
+msgid "Weather city name"
+msgstr "Miesto predpovede"
+
+msgid "Weather cityname (at least 3 letters):"
+msgstr "Mesto (aspoň 3 písmená):"
+
+msgid "Weather icon night switch"
+msgstr "Nočné ikony"
+
+msgid "Weather icon set"
+msgstr "Súprava ikon počasia"
+
+msgid "Weather service"
+msgstr "Služba počasia"
+
+msgid "Weather settings"
+msgstr "Nastavenia počasia"
+
+msgid "West"
+msgstr "Západ"
+
+msgid "by Mr.Servo & jbleyel"
+msgstr "autori Mr.Servo & jbleyel"
+
+msgid "design by stein17"
+msgstr "návrh stein17"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "n/a"
+msgstr "nedostupné"
+
+msgid "speedy_OAWeather – Detailframe"
+msgstr "speedy_OAWeather – Podrobnosti"
+
+msgid "speedy_OAWeather – Detailview"
+msgstr "speedy_OAWeather – Podrobnosti"
+
+msgid "speedy_OAWeather – Favorites"
+msgstr "speedy_OAWeather – Obľúbené"
+
+msgid "speedy_OAWeather – Overview"
+msgstr "speedy_OAWeather – Prehľad"
+

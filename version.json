@@ -1,0 +1,8 @@
+{
+  "package": "enigma2-plugin-extensions-speedy-oaweather",
+  "version": "2.4.1",
+  "repository": "https://github.com/speedy005/speedy_OAWeather",
+  "branch": "master",
+  "url": "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/packages/enigma2-plugin-extensions-speedy-oaweather_2.4.1-r0_all.ipk",
+  "sha256": "cc00c39d1cf58f335b1fceccb6cea1a6c12394d959d82876714972324e989b89"
+}

@@ -1,0 +1,13 @@
+#!/bin/sh
+set -eu
+root=${IPKG_INSTROOT:-${OPKG_OFFLINE_ROOT:-${DPKG_ROOT:-}}}
+base="${root%/}/usr/lib/enigma2/python"
+if [ ! -f "$base/Tools/Weatherinfo.py" ] && [ ! -f "$base/Tools/Weatherinfo.pyc" ]; then
+    echo "speedy_OAWeather benötigt Tools.Weatherinfo unter $base." >&2
+    exit 1
+fi
+if [ -z "${root%/}" ]; then
+    python3 -c 'import hashlib, json, pathlib, ssl, subprocess, tarfile, tempfile, urllib.request, gettext, pickle, xml.etree.ElementTree, twisted.internet.reactor
+if pickle.HIGHEST_PROTOCOL < 5:
+    raise SystemExit("speedy_OAWeather benötigt Python 3.8 oder neuer.")'
+fi

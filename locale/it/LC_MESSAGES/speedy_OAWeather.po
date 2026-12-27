@@ -1,0 +1,392 @@
+# speedy_OAWeather 2.4 — GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 10:52+0100\n"
+"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"Last-Translator: speedy_OAWeather\n"
+"Language: it\n"
+"Language-Team: it\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#, python-format
+msgid "%d Minutes"
+msgstr "%d minuti"
+
+msgid "Add"
+msgstr "Aggiungi"
+
+msgid "Backup restored. Restart Enigma2."
+msgstr "Backup ripristinato. Riavvia Enigma2."
+
+msgid "Backup saved."
+msgstr "Backup salvato."
+
+msgid "Cache data"
+msgstr "Memorizza dati"
+
+msgid "Celsius"
+msgstr "Celsius"
+
+msgid "Check for updates"
+msgstr "Cerca aggiornamenti"
+
+msgid ""
+"Choose the icon set. You need to create an additional set here: "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+msgstr ""
+"Scegli le icone. Crea altri set in "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+
+msgid ""
+"Choose whether the 'night switch' should be activated or not. Some icons "
+"are then displayed as night icons with moon."
+msgstr "Mostra alcune icone con la luna di notte."
+
+msgid "Chose favorite"
+msgstr "Scegli preferito"
+
+#, python-format
+msgid "City '%s' not found! Please try another wording."
+msgstr "Città «%s» non trovata. Prova un’altra grafia."
+
+msgid "Create backup"
+msgstr "Crea backup"
+
+msgid "Current Weather"
+msgstr "Meteo attuale"
+
+msgid "Day +/-"
+msgstr "Giorno +/-"
+
+msgid "Default"
+msgstr "Predefinito"
+
+msgid "Defaults"
+msgstr "Valori predefiniti"
+
+msgid "Delete"
+msgstr "Elimina"
+
+msgid "Detail level in detail view"
+msgstr "Livello di dettaglio"
+
+msgid "Details"
+msgstr "Dettagli"
+
+msgid "Details +/-"
+msgstr "Dettagli +/-"
+
+msgid "Disabled"
+msgstr "Disattivato"
+
+#, python-format
+msgid ""
+"Do you really want do delete favorite\n"
+"'%s'?"
+msgstr "Eliminare il preferito «%s»?"
+
+msgid "Do you really want do exit without saving your modified favorite list?"
+msgstr "Uscire senza salvare le modifiche ai preferiti?"
+
+msgid "East"
+msgstr "Est"
+
+msgid "Edit"
+msgstr "Modifica"
+
+msgid "Enable Debug"
+msgstr "Attiva debug"
+
+msgid "Enabled"
+msgstr "Attivo"
+
+msgid ""
+"Enter a personalized API key v2.5 for use with OpenWeatherMap "
+"(https://openweathermap.org/)."
+msgstr ""
+"Inserisci la chiave personale OpenWeatherMap v2.5 "
+"(https://openweathermap.org/)."
+
+msgid ""
+"Enter the location for your weather forecasts. To include your location, "
+"expand your favorites list with 'Manage your favorites'."
+msgstr ""
+"Scegli la località delle previsioni. Aggiungi località in «Gestisci i "
+"preferiti»."
+
+msgid "Error getting City ID"
+msgstr "Errore nel recupero dell’ID città"
+
+msgid "Error in Weatherinfo"
+msgstr "Errore in Weatherinfo"
+
+msgid "Exit"
+msgstr "Esci"
+
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+msgid "Favorites"
+msgstr "Preferiti"
+
+msgid "Favorites have been successfully saved!"
+msgstr "Preferiti salvati!"
+
+msgid "Feels like"
+msgstr "Percepita"
+
+msgid "Glass"
+msgstr "Lente"
+
+msgid "Humidity"
+msgstr "Umidità"
+
+#, python-format
+msgid "Install version %s?"
+msgstr "Installare la versione %s?"
+
+msgid "Installation complete. Restart Enigma2."
+msgstr "Installazione completata. Riavvia Enigma2."
+
+msgid "Less details / Larger font"
+msgstr "Meno dettagli / caratteri grandi"
+
+msgid "MSN weather"
+msgstr "MSN"
+
+msgid "Manage favorites"
+msgstr "Gestisci preferiti"
+
+msgid "Manage your favorites"
+msgstr "Gestisci i preferiti"
+
+msgid "Metric unit for wind speed"
+msgstr "Unità metrica del vento"
+
+msgid "More Details / Smaller font"
+msgstr "Più dettagli / caratteri piccoli"
+
+msgid "Next favorite"
+msgstr "Preferito successivo"
+
+msgid "No data available for this period."
+msgstr "Nessun dato per questo periodo."
+
+msgid "No data available."
+msgstr "Dati non disponibili."
+
+msgid "No update available."
+msgstr "Nessun aggiornamento disponibile."
+
+msgid "North"
+msgstr "Nord"
+
+msgid "Northeast"
+msgstr "Nord-est"
+
+msgid "Northwest"
+msgstr "Nord-ovest"
+
+msgid "Open-Meteo Wetter"
+msgstr "Open-Meteo"
+
+msgid "OpenWeatherMap"
+msgstr "OpenWeatherMap"
+
+msgid "Operation failed. Check the log."
+msgstr "Operazione non riuscita. Controlla il registro."
+
+msgid "Overview"
+msgstr "Panoramica"
+
+msgid "Precipitation"
+msgstr "Precipitazioni"
+
+msgid "Previous favorite"
+msgstr "Preferito precedente"
+
+msgid "Refresh interval"
+msgstr "Intervallo di aggiornamento"
+
+msgid "Restart Enigma2."
+msgstr "Riavvia Enigma2."
+
+msgid "Restore backup"
+msgstr "Ripristina backup"
+
+msgid "Restore the last backup?"
+msgstr "Ripristinare l’ultimo backup?"
+
+msgid "Save"
+msgstr "Salva"
+
+msgid "Search for your city"
+msgstr "Cerca la tua città"
+
+msgid "Select 'Yes' to enable add debug output to log."
+msgstr "Scegli «Sì» per registrare altri messaggi diagnostici."
+
+msgid "Select 'Yes' to enable the addition of Weather."
+msgstr "Scegli «Sì» per attivare il meteo."
+
+msgid "Select desired location"
+msgstr "Scegli località desiderata"
+
+msgid ""
+"Select the detail level in the detail view. You have the choice between a"
+" comprehensive presentation in a smaller font and a reduced presentation "
+"with a larger font."
+msgstr ""
+"Mostra più dettagli in caratteri piccoli o meno dettagli in caratteri "
+"grandi."
+
+msgid ""
+"Select the metric unit for wind speed to be used for wind displays. This "
+"has no effect on the imperial unit 'mph'."
+msgstr ""
+"Scegli l’unità metrica della velocità del vento. I valori in mph non "
+"cambiano."
+
+msgid "Select the preferred weather service to supply the weather information."
+msgstr "Seleziona il fornitore dei dati meteo."
+
+msgid "Select the temperature unit to be used for temperature displays."
+msgstr "Scegli l’unità per visualizzare la temperatura."
+
+msgid ""
+"Select this option to save that last obtained weather data locally. This "
+"is used to initialize the data immediately after restart while updated "
+"data is being fetched."
+msgstr ""
+"Salva gli ultimi dati localmente per mostrarli al riavvio in attesa "
+"dell’aggiornamento."
+
+msgid "Select your location"
+msgstr "Scegli la tua località"
+
+msgid "Set default values"
+msgstr "Ripristina valori predefiniti"
+
+msgid "Settings"
+msgstr "Impostazioni"
+
+msgid "Show Weather Forecast"
+msgstr "Mostra previsioni meteo"
+
+msgid "Show trend arrows for moon data"
+msgstr "Frecce di tendenza lunare"
+
+msgid ""
+"Show trend arrows for moon illumination and moon distance to see the "
+"current trend of the data."
+msgstr "Mostra le tendenze di illuminazione e distanza della Luna."
+
+msgid "South"
+msgstr "Sud"
+
+msgid "Southeast"
+msgstr "Sud-est"
+
+msgid "Southwest"
+msgstr "Sud-ovest"
+
+msgid ""
+"Specify how often Weather retrieves its data from the server. 'Once' "
+"means the data will loaded only once after a GUI or system start."
+msgstr ""
+"Scegli la frequenza. «Una volta» scarica i dati solo all’avvio "
+"dell’interfaccia o del sistema."
+
+msgid "Temperature unit"
+msgstr "Unità di temperatura"
+
+msgid ""
+"The API key for OpenWeatherMap is not defined or invalid.\n"
+"Please verify your input data.\n"
+"Otherwise your settings won't be saved."
+msgstr ""
+"Chiave OpenWeatherMap assente o non valida.\n"
+"Controlla i dati inseriti.\n"
+"Altrimenti le impostazioni non verranno salvate."
+
+msgid "The city name is too short. More than 2 characters are needed for search."
+msgstr "Per la ricerca servono almeno tre caratteri."
+
+#, python-format
+msgid ""
+"The favorite '%s' corresponds to the set weather city name and therefore "
+"cannot be deleted."
+msgstr "«%s» è la località attiva e non può essere eliminata."
+
+msgid "Today"
+msgstr "Oggi"
+
+msgid "Update"
+msgstr "Aggiorna"
+
+msgid "Update failed. Backup restored. Restart Enigma2."
+msgstr "Aggiornamento non riuscito. Backup ripristinato. Riavvia Enigma2."
+
+msgid "View details"
+msgstr "Mostra dettagli"
+
+msgid "Weather API key v2.5"
+msgstr "Chiave API meteo v2.5"
+
+msgid "Weather Settings Actions"
+msgstr "Azioni delle impostazioni meteo"
+
+msgid "Weather city name"
+msgstr "Località meteo"
+
+msgid "Weather cityname (at least 3 letters):"
+msgstr "Città (almeno 3 lettere):"
+
+msgid "Weather icon night switch"
+msgstr "Icone notturne"
+
+msgid "Weather icon set"
+msgstr "Set di icone meteo"
+
+msgid "Weather service"
+msgstr "Servizio meteo"
+
+msgid "Weather settings"
+msgstr "Impostazioni meteo"
+
+msgid "West"
+msgstr "Ovest"
+
+msgid "by Mr.Servo & jbleyel"
+msgstr "di Mr.Servo & jbleyel"
+
+msgid "design by stein17"
+msgstr "design di stein17"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "n/a"
+msgstr "n.d."
+
+msgid "speedy_OAWeather – Detailframe"
+msgstr "speedy_OAWeather – Dettagli"
+
+msgid "speedy_OAWeather – Detailview"
+msgstr "speedy_OAWeather – Dettagli"
+
+msgid "speedy_OAWeather – Favorites"
+msgstr "speedy_OAWeather – Preferiti"
+
+msgid "speedy_OAWeather – Overview"
+msgstr "speedy_OAWeather – Panoramica"
+

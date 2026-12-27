@@ -1,0 +1,388 @@
+# speedy_OAWeather 2.4 — GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 10:52+0100\n"
+"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"Last-Translator: speedy_OAWeather\n"
+"Language: hu\n"
+"Language-Team: hu\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#, python-format
+msgid "%d Minutes"
+msgstr "%d perc"
+
+msgid "Add"
+msgstr "Hozzáadás"
+
+msgid "Backup restored. Restart Enigma2."
+msgstr "Mentés visszaállítva. Indítsa újra az Enigma2-t."
+
+msgid "Backup saved."
+msgstr "Biztonsági mentés kész."
+
+msgid "Cache data"
+msgstr "Adatok gyorsítótárazása"
+
+msgid "Celsius"
+msgstr "Celsius"
+
+msgid "Check for updates"
+msgstr "Frissítések keresése"
+
+msgid ""
+"Choose the icon set. You need to create an additional set here: "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+msgstr ""
+"Válasszon ikonokat. Új készletek helye "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+
+msgid ""
+"Choose whether the 'night switch' should be activated or not. Some icons "
+"are then displayed as night icons with moon."
+msgstr "Éjjel egyes ikonok holddal jelennek meg."
+
+msgid "Chose favorite"
+msgstr "Kedvenc választása"
+
+#, python-format
+msgid "City '%s' not found! Please try another wording."
+msgstr "„%s” nem található. Próbáljon más írásmódot."
+
+msgid "Create backup"
+msgstr "Biztonsági mentés"
+
+msgid "Current Weather"
+msgstr "Aktuális időjárás"
+
+msgid "Day +/-"
+msgstr "Nap +/-"
+
+msgid "Default"
+msgstr "Alapértelmezett"
+
+msgid "Defaults"
+msgstr "Alapértékek"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Detail level in detail view"
+msgstr "Részletesség"
+
+msgid "Details"
+msgstr "Részletek"
+
+msgid "Details +/-"
+msgstr "Részletek +/-"
+
+msgid "Disabled"
+msgstr "Kikapcsolva"
+
+#, python-format
+msgid ""
+"Do you really want do delete favorite\n"
+"'%s'?"
+msgstr "Törli a kedvencek közül ezt a helyet: „%s”?"
+
+msgid "Do you really want do exit without saving your modified favorite list?"
+msgstr "Kilép mentés nélkül a kedvencek módosítása után?"
+
+msgid "East"
+msgstr "Kelet"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Enable Debug"
+msgstr "Hibakeresés bekapcsolása"
+
+msgid "Enabled"
+msgstr "Bekapcsolva"
+
+msgid ""
+"Enter a personalized API key v2.5 for use with OpenWeatherMap "
+"(https://openweathermap.org/)."
+msgstr ""
+"Adja meg személyes OpenWeatherMap v2.5 kulcsát "
+"(https://openweathermap.org/)."
+
+msgid ""
+"Enter the location for your weather forecasts. To include your location, "
+"expand your favorites list with 'Manage your favorites'."
+msgstr ""
+"Válassza ki az előrejelzés helyét. Új helyet a „Kedvenc helyek kezelése” "
+"menüben adhat hozzá."
+
+msgid "Error getting City ID"
+msgstr "A városazonosító lekérése sikertelen"
+
+msgid "Error in Weatherinfo"
+msgstr "Weatherinfo-hiba"
+
+msgid "Exit"
+msgstr "Kilépés"
+
+msgid "Fahrenheit"
+msgstr "Fahrenheit"
+
+msgid "Favorites"
+msgstr "Kedvencek"
+
+msgid "Favorites have been successfully saved!"
+msgstr "Kedvencek mentve!"
+
+msgid "Feels like"
+msgstr "Hőérzet"
+
+msgid "Glass"
+msgstr "Nagyító"
+
+msgid "Humidity"
+msgstr "Páratartalom"
+
+#, python-format
+msgid "Install version %s?"
+msgstr "Telepíti ezt a verziót: %s?"
+
+msgid "Installation complete. Restart Enigma2."
+msgstr "Telepítés kész. Indítsa újra az Enigma2-t."
+
+msgid "Less details / Larger font"
+msgstr "Kevesebb adat / nagyobb betűk"
+
+msgid "MSN weather"
+msgstr "MSN"
+
+msgid "Manage favorites"
+msgstr "Kedvencek kezelése"
+
+msgid "Manage your favorites"
+msgstr "Kedvenc helyek kezelése"
+
+msgid "Metric unit for wind speed"
+msgstr "Szélsebesség metrikus egysége"
+
+msgid "More Details / Smaller font"
+msgstr "Több adat / kisebb betűk"
+
+msgid "Next favorite"
+msgstr "Következő kedvenc"
+
+msgid "No data available for this period."
+msgstr "Erre az időszakra nincs adat."
+
+msgid "No data available."
+msgstr "Nincs elérhető adat."
+
+msgid "No update available."
+msgstr "Nincs elérhető frissítés."
+
+msgid "North"
+msgstr "Észak"
+
+msgid "Northeast"
+msgstr "Északkelet"
+
+msgid "Northwest"
+msgstr "Északnyugat"
+
+msgid "Open-Meteo Wetter"
+msgstr "Open-Meteo"
+
+msgid "OpenWeatherMap"
+msgstr "OpenWeatherMap"
+
+msgid "Operation failed. Check the log."
+msgstr "Sikertelen művelet. Ellenőrizze a naplót."
+
+msgid "Overview"
+msgstr "Áttekintés"
+
+msgid "Precipitation"
+msgstr "Csapadék"
+
+msgid "Previous favorite"
+msgstr "Előző kedvenc"
+
+msgid "Refresh interval"
+msgstr "Frissítési időköz"
+
+msgid "Restart Enigma2."
+msgstr "Indítsa újra az Enigma2-t."
+
+msgid "Restore backup"
+msgstr "Mentés visszaállítása"
+
+msgid "Restore the last backup?"
+msgstr "Visszaállítja a legutóbbi mentést?"
+
+msgid "Save"
+msgstr "Mentés"
+
+msgid "Search for your city"
+msgstr "Város keresése"
+
+msgid "Select 'Yes' to enable add debug output to log."
+msgstr "Az „Igen” további diagnosztikai üzeneteket naplóz."
+
+msgid "Select 'Yes' to enable the addition of Weather."
+msgstr "Az „Igen” bekapcsolja az időjárást."
+
+msgid "Select desired location"
+msgstr "Kívánt hely kiválasztása"
+
+msgid ""
+"Select the detail level in the detail view. You have the choice between a"
+" comprehensive presentation in a smaller font and a reduced presentation "
+"with a larger font."
+msgstr "Több adat kisebb betűkkel vagy kevesebb adat nagyobb betűkkel."
+
+msgid ""
+"Select the metric unit for wind speed to be used for wind displays. This "
+"has no effect on the imperial unit 'mph'."
+msgstr "Válasszon metrikus szélegységet. Az mph nem változik."
+
+msgid "Select the preferred weather service to supply the weather information."
+msgstr "Válassza ki az időjárási adatok szolgáltatóját."
+
+msgid "Select the temperature unit to be used for temperature displays."
+msgstr "Válassza ki a kijelzett hőmérséklet egységét."
+
+msgid ""
+"Select this option to save that last obtained weather data locally. This "
+"is used to initialize the data immediately after restart while updated "
+"data is being fetched."
+msgstr ""
+"Az utolsó adatok helyi mentése és megjelenítése újraindítás után a "
+"frissítésig."
+
+msgid "Select your location"
+msgstr "Válasszon helyet"
+
+msgid "Set default values"
+msgstr "Alapértékek visszaállítása"
+
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Show Weather Forecast"
+msgstr "Időjárás-előrejelzés megjelenítése"
+
+msgid "Show trend arrows for moon data"
+msgstr "Holdadatok trendnyilai"
+
+msgid ""
+"Show trend arrows for moon illumination and moon distance to see the "
+"current trend of the data."
+msgstr "A Hold megvilágítottsága és távolsága változásának jelzése."
+
+msgid "South"
+msgstr "Dél"
+
+msgid "Southeast"
+msgstr "Délkelet"
+
+msgid "Southwest"
+msgstr "Délnyugat"
+
+msgid ""
+"Specify how often Weather retrieves its data from the server. 'Once' "
+"means the data will loaded only once after a GUI or system start."
+msgstr ""
+"Válasszon gyakoriságot. Az „Egyszer” csak a felület vagy a rendszer "
+"indulásakor kér adatot."
+
+msgid "Temperature unit"
+msgstr "Hőmérséklet egysége"
+
+msgid ""
+"The API key for OpenWeatherMap is not defined or invalid.\n"
+"Please verify your input data.\n"
+"Otherwise your settings won't be saved."
+msgstr ""
+"Hiányzó vagy hibás OpenWeatherMap-kulcs.\n"
+"Ellenőrizze az adatokat.\n"
+"Különben a beállítások nem menthetők."
+
+msgid "The city name is too short. More than 2 characters are needed for search."
+msgstr "A kereséshez legalább három karakter kell."
+
+#, python-format
+msgid ""
+"The favorite '%s' corresponds to the set weather city name and therefore "
+"cannot be deleted."
+msgstr "„%s” az aktív hely, ezért nem törölhető."
+
+msgid "Today"
+msgstr "Ma"
+
+msgid "Update"
+msgstr "Frissítés"
+
+msgid "Update failed. Backup restored. Restart Enigma2."
+msgstr "A frissítés sikertelen. Mentés visszaállítva. Indítsa újra az Enigma2-t."
+
+msgid "View details"
+msgstr "Részletek mutatása"
+
+msgid "Weather API key v2.5"
+msgstr "Időjárási API-kulcs v2.5"
+
+msgid "Weather Settings Actions"
+msgstr "Időjárási beállítások műveletei"
+
+msgid "Weather city name"
+msgstr "Település"
+
+msgid "Weather cityname (at least 3 letters):"
+msgstr "Város (legalább 3 betű):"
+
+msgid "Weather icon night switch"
+msgstr "Éjszakai ikonok"
+
+msgid "Weather icon set"
+msgstr "Időjárási ikonkészlet"
+
+msgid "Weather service"
+msgstr "Időjárási szolgáltatás"
+
+msgid "Weather settings"
+msgstr "Időjárási beállítások"
+
+msgid "West"
+msgstr "Nyugat"
+
+msgid "by Mr.Servo & jbleyel"
+msgstr "készítette Mr.Servo & jbleyel"
+
+msgid "design by stein17"
+msgstr "tervezte stein17"
+
+msgid "km/h"
+msgstr "km/h"
+
+msgid "m/s"
+msgstr "m/s"
+
+msgid "n/a"
+msgstr "n.a."
+
+msgid "speedy_OAWeather – Detailframe"
+msgstr "speedy_OAWeather – Részletek"
+
+msgid "speedy_OAWeather – Detailview"
+msgstr "speedy_OAWeather – Részletek"
+
+msgid "speedy_OAWeather – Favorites"
+msgstr "speedy_OAWeather – Kedvencek"
+
+msgid "speedy_OAWeather – Overview"
+msgstr "speedy_OAWeather – Áttekintés"
+

@@ -1,0 +1,378 @@
+# speedy_OAWeather 2.4 — GPL-3.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: speedy_OAWeather 2.4\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 10:52+0100\n"
+"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"Last-Translator: speedy_OAWeather\n"
+"Language: zh\n"
+"Language-Team: zh\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#, python-format
+msgid "%d Minutes"
+msgstr "%d 分钟"
+
+msgid "Add"
+msgstr "添加"
+
+msgid "Backup restored. Restart Enigma2."
+msgstr "备份已恢复。请重启 Enigma2。"
+
+msgid "Backup saved."
+msgstr "备份已保存。"
+
+msgid "Cache data"
+msgstr "缓存数据"
+
+msgid "Celsius"
+msgstr "摄氏度"
+
+msgid "Check for updates"
+msgstr "检查更新"
+
+msgid ""
+"Choose the icon set. You need to create an additional set here: "
+"/usr/share/enigma2/WeatherIconSets/NAME."
+msgstr "选择图标集。可在以下位置创建其他图标集 /usr/share/enigma2/WeatherIconSets/NAME."
+
+msgid ""
+"Choose whether the 'night switch' should be activated or not. Some icons "
+"are then displayed as night icons with moon."
+msgstr "夜间将部分图标切换为带月亮的图标。"
+
+msgid "Chose favorite"
+msgstr "选择收藏地点"
+
+#, python-format
+msgid "City '%s' not found! Please try another wording."
+msgstr "找不到城市“%s”。请尝试其他写法。"
+
+msgid "Create backup"
+msgstr "创建备份"
+
+msgid "Current Weather"
+msgstr "当前天气"
+
+msgid "Day +/-"
+msgstr "日期 +/-"
+
+msgid "Default"
+msgstr "默认"
+
+msgid "Defaults"
+msgstr "默认值"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Detail level in detail view"
+msgstr "详细程度"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "Details +/-"
+msgstr "详情 +/-"
+
+msgid "Disabled"
+msgstr "已禁用"
+
+#, python-format
+msgid ""
+"Do you really want do delete favorite\n"
+"'%s'?"
+msgstr "从收藏中删除“%s”吗？"
+
+msgid "Do you really want do exit without saving your modified favorite list?"
+msgstr "放弃收藏列表的更改并退出吗？"
+
+msgid "East"
+msgstr "东"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Enable Debug"
+msgstr "启用调试"
+
+msgid "Enabled"
+msgstr "已启用"
+
+msgid ""
+"Enter a personalized API key v2.5 for use with OpenWeatherMap "
+"(https://openweathermap.org/)."
+msgstr "请输入个人 OpenWeatherMap v2.5 密钥 (https://openweathermap.org/)."
+
+msgid ""
+"Enter the location for your weather forecasts. To include your location, "
+"expand your favorites list with 'Manage your favorites'."
+msgstr "选择预报地点。可在“管理收藏地点”中添加地点。"
+
+msgid "Error getting City ID"
+msgstr "获取城市 ID 失败"
+
+msgid "Error in Weatherinfo"
+msgstr "Weatherinfo 出错"
+
+msgid "Exit"
+msgstr "退出"
+
+msgid "Fahrenheit"
+msgstr "华氏度"
+
+msgid "Favorites"
+msgstr "收藏"
+
+msgid "Favorites have been successfully saved!"
+msgstr "收藏已保存！"
+
+msgid "Feels like"
+msgstr "体感温度"
+
+msgid "Glass"
+msgstr "放大镜"
+
+msgid "Humidity"
+msgstr "湿度"
+
+#, python-format
+msgid "Install version %s?"
+msgstr "安装版本 %s 吗？"
+
+msgid "Installation complete. Restart Enigma2."
+msgstr "安装完成。请重启 Enigma2。"
+
+msgid "Less details / Larger font"
+msgstr "较少详情 / 大字号"
+
+msgid "MSN weather"
+msgstr "MSN"
+
+msgid "Manage favorites"
+msgstr "管理收藏"
+
+msgid "Manage your favorites"
+msgstr "管理收藏地点"
+
+msgid "Metric unit for wind speed"
+msgstr "公制风速单位"
+
+msgid "More Details / Smaller font"
+msgstr "更多详情 / 小字号"
+
+msgid "Next favorite"
+msgstr "下一个收藏地点"
+
+msgid "No data available for this period."
+msgstr "该时段暂无数据。"
+
+msgid "No data available."
+msgstr "暂无数据。"
+
+msgid "No update available."
+msgstr "暂无更新。"
+
+msgid "North"
+msgstr "北"
+
+msgid "Northeast"
+msgstr "东北"
+
+msgid "Northwest"
+msgstr "西北"
+
+msgid "Open-Meteo Wetter"
+msgstr "Open-Meteo"
+
+msgid "OpenWeatherMap"
+msgstr "OpenWeatherMap"
+
+msgid "Operation failed. Check the log."
+msgstr "操作失败，请检查日志。"
+
+msgid "Overview"
+msgstr "概览"
+
+msgid "Precipitation"
+msgstr "降水量"
+
+msgid "Previous favorite"
+msgstr "上一个收藏地点"
+
+msgid "Refresh interval"
+msgstr "刷新间隔"
+
+msgid "Restart Enigma2."
+msgstr "请重启 Enigma2。"
+
+msgid "Restore backup"
+msgstr "恢复备份"
+
+msgid "Restore the last backup?"
+msgstr "恢复上次备份吗？"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "Search for your city"
+msgstr "搜索城市"
+
+msgid "Select 'Yes' to enable add debug output to log."
+msgstr "选择“是”将更多诊断信息写入日志。"
+
+msgid "Select 'Yes' to enable the addition of Weather."
+msgstr "选择“是”启用天气显示。"
+
+msgid "Select desired location"
+msgstr "选择所需地点"
+
+msgid ""
+"Select the detail level in the detail view. You have the choice between a"
+" comprehensive presentation in a smaller font and a reduced presentation "
+"with a larger font."
+msgstr "以小字号显示更多详情，或以大字号显示较少详情。"
+
+msgid ""
+"Select the metric unit for wind speed to be used for wind displays. This "
+"has no effect on the imperial unit 'mph'."
+msgstr "选择公制风速单位。不影响英里每小时 (mph)。"
+
+msgid "Select the preferred weather service to supply the weather information."
+msgstr "选择天气数据提供商。"
+
+msgid "Select the temperature unit to be used for temperature displays."
+msgstr "选择显示温度的单位。"
+
+msgid ""
+"Select this option to save that last obtained weather data locally. This "
+"is used to initialize the data immediately after restart while updated "
+"data is being fetched."
+msgstr "在本地保存最新数据，以便重启后在更新完成前立即显示。"
+
+msgid "Select your location"
+msgstr "选择您的位置"
+
+msgid "Set default values"
+msgstr "恢复默认值"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Show Weather Forecast"
+msgstr "显示天气预报"
+
+msgid "Show trend arrows for moon data"
+msgstr "显示月球数据趋势箭头"
+
+msgid ""
+"Show trend arrows for moon illumination and moon distance to see the "
+"current trend of the data."
+msgstr "显示月球照明比例和地月距离的变化趋势。"
+
+msgid "South"
+msgstr "南"
+
+msgid "Southeast"
+msgstr "东南"
+
+msgid "Southwest"
+msgstr "西南"
+
+msgid ""
+"Specify how often Weather retrieves its data from the server. 'Once' "
+"means the data will loaded only once after a GUI or system start."
+msgstr "选择获取频率。“一次”表示仅在界面或系统启动时获取一次。"
+
+msgid "Temperature unit"
+msgstr "温度单位"
+
+msgid ""
+"The API key for OpenWeatherMap is not defined or invalid.\n"
+"Please verify your input data.\n"
+"Otherwise your settings won't be saved."
+msgstr ""
+"OpenWeatherMap 密钥缺失或无效。\n"
+"请检查输入的数据。\n"
+"否则设置将无法保存。"
+
+msgid "The city name is too short. More than 2 characters are needed for search."
+msgstr "请输入至少三个字符进行搜索。"
+
+#, python-format
+msgid ""
+"The favorite '%s' corresponds to the set weather city name and therefore "
+"cannot be deleted."
+msgstr "“%s”是当前预报地点，无法删除。"
+
+msgid "Today"
+msgstr "今天"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Update failed. Backup restored. Restart Enigma2."
+msgstr "更新失败，已恢复备份。请重启 Enigma2。"
+
+msgid "View details"
+msgstr "查看详情"
+
+msgid "Weather API key v2.5"
+msgstr "天气 API 密钥 v2.5"
+
+msgid "Weather Settings Actions"
+msgstr "天气设置操作"
+
+msgid "Weather city name"
+msgstr "预报城市"
+
+msgid "Weather cityname (at least 3 letters):"
+msgstr "城市名（至少三个字符）："
+
+msgid "Weather icon night switch"
+msgstr "夜间图标"
+
+msgid "Weather icon set"
+msgstr "天气图标集"
+
+msgid "Weather service"
+msgstr "天气服务"
+
+msgid "Weather settings"
+msgstr "天气设置"
+
+msgid "West"
+msgstr "西"
+
+msgid "by Mr.Servo & jbleyel"
+msgstr "作者 Mr.Servo & jbleyel"
+
+msgid "design by stein17"
+msgstr "设计 stein17"
+
+msgid "km/h"
+msgstr "千米/小时"
+
+msgid "m/s"
+msgstr "米/秒"
+
+msgid "n/a"
+msgstr "暂无"
+
+msgid "speedy_OAWeather – Detailframe"
+msgstr "speedy_OAWeather – 详情"
+
+msgid "speedy_OAWeather – Detailview"
+msgstr "speedy_OAWeather – 详情"
+
+msgid "speedy_OAWeather – Favorites"
+msgstr "speedy_OAWeather – 收藏"
+
+msgid "speedy_OAWeather – Overview"
+msgstr "speedy_OAWeather – 概览"
+
