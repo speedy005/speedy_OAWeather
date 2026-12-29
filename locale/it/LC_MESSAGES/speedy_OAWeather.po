@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: it\n"
 "Language-Team: it\n"
@@ -405,3 +405,27 @@ msgstr "Aggiornamento online"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "Premi OK per aprire il menu degli aggiornamenti, cercare aggiornamenti, creare o ripristinare un backup."
+
+msgid "New moon"
+msgstr "Luna nuova"
+
+msgid "Waxing crescent"
+msgstr "Falce crescente"
+
+msgid "First quarter"
+msgstr "Primo quarto"
+
+msgid "Waxing gibbous"
+msgstr "Gibbosa crescente"
+
+msgid "Full moon"
+msgstr "Luna piena"
+
+msgid "Waning gibbous"
+msgstr "Gibbosa calante"
+
+msgid "Last quarter"
+msgstr "Ultimo quarto"
+
+msgid "Waning crescent"
+msgstr "Falce calante"

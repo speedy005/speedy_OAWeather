@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: uk\n"
 "Language-Team: uk\n"
@@ -400,3 +400,27 @@ msgstr "Онлайн-оновлення"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "Натисніть OK, щоб відкрити меню оновлень, перевірити наявність оновлень, створити або відновити резервну копію."
+
+msgid "New moon"
+msgstr "Молодик"
+
+msgid "Waxing crescent"
+msgstr "Зростаючий серп"
+
+msgid "First quarter"
+msgstr "Перша чверть"
+
+msgid "Waxing gibbous"
+msgstr "Зростаючий опуклий Місяць"
+
+msgid "Full moon"
+msgstr "Повня"
+
+msgid "Waning gibbous"
+msgstr "Спадний опуклий Місяць"
+
+msgid "Last quarter"
+msgstr "Остання чверть"
+
+msgid "Waning crescent"
+msgstr "Спадний серп"

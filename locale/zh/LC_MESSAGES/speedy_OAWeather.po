@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: zh\n"
 "Language-Team: zh\n"
@@ -391,3 +391,27 @@ msgstr "在线更新"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "按 OK 打开更新菜单，检查更新、创建备份或恢复备份。"
+
+msgid "New moon"
+msgstr "新月"
+
+msgid "Waxing crescent"
+msgstr "娥眉月"
+
+msgid "First quarter"
+msgstr "上弦月"
+
+msgid "Waxing gibbous"
+msgstr "盈凸月"
+
+msgid "Full moon"
+msgstr "满月"
+
+msgid "Waning gibbous"
+msgstr "亏凸月"
+
+msgid "Last quarter"
+msgstr "下弦月"
+
+msgid "Waning crescent"
+msgstr "残月"

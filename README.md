@@ -38,6 +38,16 @@
 
 Weather data is provided by **MSN Weather**. Availability and detail depend on the location and the data provider.
 
+### Moon phase in skins · 2.4.6
+
+The source `session.speedy_OAWeather` provides the current phase in the selected language via `getMoonPhaseText()`. Labels accept both `moonphase` and `moonphasetext`. Existing XML can use either name. Keep `moonphaseicon` for the image.
+
+```xml
+<widget source="session.speedy_OAWeather" render="Label" position="20,20" size="480,40" font="Regular;24">
+    <convert type="speedy_OAWeather">moonphase</convert>
+</widget>
+```
+
 ### Installation
 
 **Requirements:** Enigma2 with Python 3, an internet connection and sufficient free storage for installation and backups.
@@ -132,6 +142,16 @@ Please include your receiver model, Enigma2 image, Python version, installed plu
 
 Die Wetterdaten stammen von **MSN Weather**. Verfügbarkeit und Umfang hängen vom Standort und vom Datenanbieter ab.
 
+### Mondphase im Skin · 2.4.6
+
+Die Source `session.speedy_OAWeather` liefert über `getMoonPhaseText()` die aktuelle Phase in der eingestellten Sprache. In einem Label sind `moonphase` und `moonphasetext` gleichwertig. Vorhandene XML-Dateien können beide Schreibweisen verwenden. Für das Bild bleibt `moonphaseicon` zuständig.
+
+```xml
+<widget source="session.speedy_OAWeather" render="Label" position="20,20" size="480,40" font="Regular;24">
+    <convert type="speedy_OAWeather">moonphase</convert>
+</widget>
+```
+
 ### Installation
 
 **Voraussetzungen:** Enigma2 mit Python 3, Internetverbindung und ausreichend freier Speicherplatz für die Installation sowie Sicherungen.
@@ -210,3 +230,30 @@ Bei Fehlerberichten bitte Receiver-Modell, Enigma2-Image, Python-Version, instal
 Weather data: MSN Weather · Platform: Enigma2
 
 </div>
+
+
+---
+
+## GitHub und Prüfsummen
+
+Ziel ist [speedy005/speedy_OAWeather](https://github.com/speedy005/speedy_OAWeather), Branch `master`. Das GitHub-Update-ZIP auf den vollständigen Stand 2.4.5 anwenden. Für ein leeres Verzeichnis das FULL-ZIP 2.4.6 entpacken. Im zusammengeführten Verzeichnis prüft `sha256sum -c SHA256SUMS` den vollständigen Stand einschließlich der bisherigen IPKs. Die neue `version.json` zusammen mit dem Paket unter `packages/` übernehmen.
+
+## Übersetzungen und Build
+
+Die 15 gettext-Kataloge umfassen Arabisch, Chinesisch (vereinfacht), Deutsch, Englisch, Finnisch, Französisch, Griechisch, Italienisch, Niederländisch, Polnisch, Russisch, Slowakisch, Tschechisch, Ukrainisch und Ungarisch. Für Ukrainisch wird auch der Sprachcode `ua` akzeptiert. Nach einem Sprachwechsel die GUI neu starten, damit auch beim Start erzeugte Auswahllisten aktualisiert werden.
+
+Für den lokalen Build werden Linux, Python ab 3.9 mit Babel, dpkg-deb, ar und sha256sum benötigt. Für den Delta-Vergleich das unveränderte vollständige ZIP unter `2.4.1/speedy_OAWeather-2.4.1-GitHub.zip` sowie die Updates unter `2.4.2/speedy_OAWeather-2.4.2-GitHub-Update.zip`, `2.4.3/speedy_OAWeather-2.4.3-GitHub-Update.zip` sowie `2.4.4/speedy_OAWeather-2.4.4-GitHub-Update.zip` und `2.4.5/speedy_OAWeather-2.4.5-GitHub-Update.zip` ablegen. Die PO-Dateien liegen unter `locale/<Sprache>/LC_MESSAGES/`, die Vorlage unter `locale/speedy_OAWeather.pot`. Nach Änderungen an den PO-Dateien zuerst `python3 tests/languages.py --compile` ausführen.
+
+```sh
+python3 tests/languages.py
+python3 tests/smoke.py .
+python3 tests/layout.py
+python3 packaging/build.py
+python3 tests/package.py
+python3 tests/installer.py
+sha256sum -c SHA256SUMS.txt
+```
+
+Der Build erzeugt das Verzeichnis `2.4.6/`. Im GitHub-ZIP befindet sich das jeweils neu erzeugte Update-IPK zusammen mit der passenden Versionsdatei. Die Pakettests simulieren Enigma2 und den Download. Sie verwenden eine lokale Kopie mit angepassten Eigentümerrechten in einem isolierten dpkg-Verzeichnis. Die Live-Prüfung mit opkg, den Wetterdiensten und dem gewünschten Skin erfordert einen Receiver.
+
+Lizenz GPL-3.0-or-later. Siehe COPYING und die Urheberhinweise im Quellcode.

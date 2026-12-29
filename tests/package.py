@@ -35,12 +35,15 @@ with tempfile.TemporaryDirectory() as work:
     with zipfile.ZipFile(project / "2.4.3/speedy_OAWeather-2.4.3-GitHub-Update.zip") as archive:
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
-    old_smoke = Path(work) / "smoke244.py"
+    old_smoke = Path(work) / "smoke245.py"
     with zipfile.ZipFile(project / "2.4.4/speedy_OAWeather-2.4.4-GitHub-Update.zip") as archive:
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
+    with zipfile.ZipFile(project / "2.4.5/speedy_OAWeather-2.4.5-GitHub-Update.zip") as archive:
+        archive.extractall(repo)
+    subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
     shutil.copyfile(repo / "tests/smoke.py", old_smoke)
-    ipk = repo / "packages" / (package + "_2.4.4-r0_all.ipk")
+    ipk = repo / "packages" / (package + "_2.4.5-r0_all.ipk")
     root = Path(work) / "receiver"
     db = root / "var/lib/dpkg"
     db.mkdir(parents=True)
@@ -82,8 +85,13 @@ with tempfile.TemporaryDirectory() as work:
     before = snapshot(base)
     repo = Path(work) / "repo"
     with zipfile.ZipFile(next(release.glob("*GitHub-Update.zip"))) as archive:
-        for path in archive.namelist():
-            assert not (repo / path).exists() or archive.read(path) != (repo / path).read_bytes(), path
+        # Only the known gaps in GitHub master may duplicate local baseline files.
+        repairs = {".gitattributes", ".gitignore", "packaging/cache-cleanup", "__init__.py"}
+        repeated = {path for path in archive.namelist()
+                    if (repo / path).exists() and archive.read(path) == (repo / path).read_bytes()}
+        assert repeated == (repairs if current == "2.4.6" else set()), repeated
+        if current == "2.4.6":
+            assert archive.read("speedy_OAWeather.png") == (project / "speedy_OAWeather.png").read_bytes()
         assert archive.testzip() is None
         assert all("optional" not in p.split("/") for p in archive.namelist())
         archive.extractall(repo)
@@ -95,7 +103,7 @@ with tempfile.TemporaryDirectory() as work:
     new_ipk = next(release.glob("*.ipk"))
     assert new_ipk.read_bytes() == (repo / "packages" / new_ipk.name).read_bytes()
     payload = snapshot(raw / "usr/lib/enigma2/python")
-    assert len(payload) == 120 and before.keys().isdisjoint(payload)
+    assert len(payload) == 122 and before.keys().isdisjoint(payload)
     assert not any("optional" in p.parts for p in payload)
     settings = root / "etc/enigma2"
     settings.mkdir(parents=True)
@@ -133,7 +141,7 @@ with tempfile.TemporaryDirectory() as work:
     for _ in range(2):
         subprocess.run(manager + ["-i", test_ipk], check=True)
         assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.4")
+    u = load_updater("2.4.5")
     assert u.check() == metadata and u.version("2.4.10") > u.version("2.4.9")
     with patch.object(u, "fetch", side_effect=u.HTTPError(url, 404, "Not Found", {}, None)):
         assert u.run("check") == "No data available."
@@ -215,7 +223,7 @@ with tempfile.TemporaryDirectory() as work:
     seed_caches()
     v.run("restore")
     assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.4")
+    u = load_updater("2.4.5")
     assert u.run("check") == metadata
     assert u.run("update", metadata) == "Installation complete. Restart Enigma2."
     assert u.run("check") == "Restart Enigma2."

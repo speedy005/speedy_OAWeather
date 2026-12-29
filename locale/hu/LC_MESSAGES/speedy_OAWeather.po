@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: hu\n"
 "Language-Team: hu\n"
@@ -401,3 +401,27 @@ msgstr "Online frissítés"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "Az OK gombbal megnyithatja a frissítési menüt, ahol frissítéseket kereshet, biztonsági mentést készíthet vagy állíthat vissza."
+
+msgid "New moon"
+msgstr "Újhold"
+
+msgid "Waxing crescent"
+msgstr "Növekvő holdsarló"
+
+msgid "First quarter"
+msgstr "Első negyed"
+
+msgid "Waxing gibbous"
+msgstr "Növekvő domború Hold"
+
+msgid "Full moon"
+msgstr "Telihold"
+
+msgid "Waning gibbous"
+msgstr "Fogyó domború Hold"
+
+msgid "Last quarter"
+msgstr "Utolsó negyed"
+
+msgid "Waning crescent"
+msgstr "Fogyó holdsarló"

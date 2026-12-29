@@ -192,6 +192,8 @@ class speedy_OAWeather(Converter, object):
 					return self.source.getMoonIllumination()
 				elif self.mode == "moondistance":
 					return self.source.getMoonDistance()
+				elif self.mode in ("moonphase", "moonphasetext"):
+					return self.source.getMoonPhaseText()
 				elif self.mode == "moonphaseicon":
 					return self.source.getMoonPixFilename()
 				else:

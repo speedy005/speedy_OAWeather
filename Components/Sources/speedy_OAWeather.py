@@ -309,6 +309,19 @@ class speedy_OAWeather(Source):
 			distArrow = ""
 		return "%s%s %s" % (distArrow, round(moonDist), "km")
 
+	def getMoonPhaseText(self):
+		phases = (
+			_("New moon"),
+			_("Waxing crescent"),
+			_("First quarter"),
+			_("Waxing gibbous"),
+			_("Full moon"),
+			_("Waning gibbous"),
+			_("Last quarter"),
+			_("Waning crescent"),
+		)
+		return phases[self.moonPhase(self.moonPosition(datetime.now()))]
+
 	def getMoonPixFilename(self):
 		moonPhases = ["new_moon", "waxing_crescent", "first_quarter", "waxing_gibbous", "full_moon", "waning_gibbous", "last_quarter", "waning_crescent"]
 		return "%s.png" % moonPhases[self.moonPhase(self.moonPosition(datetime.now()))]

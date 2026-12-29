@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: sk\n"
 "Language-Team: sk\n"
@@ -397,3 +397,27 @@ msgstr "Online aktualizácia"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "Stlačením OK otvoríte ponuku aktualizácií, kde môžete vyhľadať aktualizácie, vytvoriť zálohu alebo ju obnoviť."
+
+msgid "New moon"
+msgstr "Nov"
+
+msgid "Waxing crescent"
+msgstr "Dorastajúci kosáčik"
+
+msgid "First quarter"
+msgstr "Prvá štvrť"
+
+msgid "Waxing gibbous"
+msgstr "Dorastajúci vypuklý Mesiac"
+
+msgid "Full moon"
+msgstr "Spln"
+
+msgid "Waning gibbous"
+msgstr "Ubúdajúci vypuklý Mesiac"
+
+msgid "Last quarter"
+msgstr "Posledná štvrť"
+
+msgid "Waning crescent"
+msgstr "Ubúdajúci kosáčik"

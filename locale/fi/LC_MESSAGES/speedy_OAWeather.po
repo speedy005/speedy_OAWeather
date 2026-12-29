@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: fi\n"
 "Language-Team: fi\n"
@@ -403,3 +403,27 @@ msgstr "Verkkopäivitys"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "Avaa päivitysvalikko painamalla OK. Voit tarkistaa päivitykset sekä luoda tai palauttaa varmuuskopion."
+
+msgid "New moon"
+msgstr "Uusikuu"
+
+msgid "Waxing crescent"
+msgstr "Kasvava sirppi"
+
+msgid "First quarter"
+msgstr "Ensimmäinen neljännes"
+
+msgid "Waxing gibbous"
+msgstr "Kasvava kuperakuu"
+
+msgid "Full moon"
+msgstr "Täysikuu"
+
+msgid "Waning gibbous"
+msgstr "Vähenevä kuperakuu"
+
+msgid "Last quarter"
+msgstr "Viimeinen neljännes"
+
+msgid "Waning crescent"
+msgstr "Vähenevä sirppi"

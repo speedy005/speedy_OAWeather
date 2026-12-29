@@ -18,7 +18,7 @@ version = (project / "VERSION").read_text(encoding="ascii").strip()
 if not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}", version):
     raise ValueError("Invalid VERSION")
 baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
-prior_versions = ("2.4.2", "2.4.3", "2.4.4")
+prior_versions = ("2.4.2", "2.4.3", "2.4.4", "2.4.5")
 with tempfile.TemporaryDirectory() as working:
     revision = version + "-r0"
     root = Path(working) / "root"
@@ -94,6 +94,13 @@ Description: speedy_OAWeather weather forecasts for Enigma2
                     "packaging/*.py", "packaging/preinst", "packaging/cache-cleanup", ".gitignore", ".gitattributes", "CHANGELOG.md"):
         for path in project.glob(pattern):
             sources[path.relative_to(project)] = path
+    # Repository assets missing from the original local delta chain.
+    banner = Path("speedy_OAWeather.png")
+    sources[banner] = project / banner
+    historical = Path("packages") / f"{package}_2.4.2-r0_all.ipk"
+    if hashlib.sha256((project / historical).read_bytes()).hexdigest() != "19c44ad35f6a2dfcb2c151ca4af252027ce029fd74764e6ad94a0e18e27dd41d":
+        raise ValueError("Unexpected published 2.4.2 package")
+    sources[historical] = project / historical
     manifest = {"package": package, "version": version, "repository": "https://github.com/speedy005/speedy_OAWeather",
                 "branch": "master",
                 "url": "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/packages/" + ipk.name,
@@ -124,9 +131,12 @@ Description: speedy_OAWeather weather forecasts for Enigma2
     release["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {path}\n"
         for path, data in sorted(release.items())).encode()
+    # Master d9d6561 lacked these files and still had the old version literal.
+    # Include the verified copies when bridging both 2.4.5 baselines.
+    repair = {".gitattributes", ".gitignore", "packaging/cache-cleanup", "__init__.py"}
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as out:
         for path, data in sorted(release.items()):
-            if old.get(path) != data:
+            if old.get(path) != data or (version == "2.4.6" and path in repair):
                 item = zipfile.ZipInfo(path)
                 item.external_attr = (0o100755 if path in ("installer.sh", "packaging/preinst", "packaging/cache-cleanup") else 0o100644) << 16
                 out.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED)

@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as work:
     tmp = root / "tmp"
     tmp.mkdir()
     repo = root / "master"
-    for version in ("2.4.1", "2.4.2", "2.4.3", "2.4.4", release.name):
+    for version in ("2.4.1", "2.4.2", "2.4.3", "2.4.4", "2.4.5", release.name):
         with zipfile.ZipFile(next((project / version).glob("*GitHub*.zip"))) as archive:
             archive.extractall(repo)
     assert (repo / "installer.sh").read_bytes() == installer.read_bytes()
@@ -110,14 +110,14 @@ if os.environ["MODE"] == "full":
     invoke("backup", "offline")
     invoke("restore", "offline")
     assert os.access(plugin / "installer.sh", os.X_OK)
-    old = next((repo / "packages").glob("*_2.4.4-r0_all.ipk"))
+    old = next((repo / "packages").glob("*_2.4.5-r0_all.ipk"))
     subprocess.run(["dpkg-deb", "-x", old, root], check=True)
     invoke("install", "failure", "Installation failed")
-    assert (plugin / "VERSION").read_text().strip() == "2.4.4"
+    assert (plugin / "VERSION").read_text().strip() == "2.4.5"
     invoke("install")
     assert (plugin / "VERSION").read_text().strip() == release.name
     invoke("restore", "offline")
-    assert (plugin / "VERSION").read_text().strip() == "2.4.4"
+    assert (plugin / "VERSION").read_text().strip() == "2.4.5"
     saved = next((config / "speedy_OAWeather-backups").glob("backup-*.ipk"))
     saved.write_bytes(b"bad")
     invoke("restore", "offline", "SHA-256")

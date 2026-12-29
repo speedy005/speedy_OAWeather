@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.4.6
+
+- Die Source liefert mit `getMoonPhaseText()` den Namen der aktuellen Mondphase in allen 15 Sprachen.
+- Die Converter-Modi `moonphase` und `moonphasetext` liefern denselben Text für alle acht Phasen. `moonphaseicon` und die vorhandenen Skins bleiben unverändert.
+
 ## 2.4.5
 
 - Neuer eigenständiger `installer.sh` für Erstinstallation und Aktualisierung über GitHub `master`. Der Installer prüft Python, Speicherplatz, Paketadresse und SHA-256.

@@ -5,7 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 from types import SimpleNamespace as NS
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 import xml.etree.ElementTree as ET
 
 root = Path(sys.argv[1]).absolute()
@@ -240,6 +240,19 @@ with tempfile.TemporaryDirectory() as temp:
     for code in "ar cs de el en fi fr hu it nl pl ru sk uk zh".split():
         sys.modules["Components.Language"].language.getLanguage.return_value = code
         package.localeInit()
+        phases = ("New moon", "Waxing crescent", "First quarter", "Waxing gibbous",
+                  "Full moon", "Waning gibbous", "Last quarter", "Waning crescent")
+        assert len({package._(key) for key in phases}) == 8
+        for index, key in enumerate(phases):
+            with patch.object(source, "moonPosition", return_value=index / 8):
+                for mode in ("moonphase", "moonphasetext"):
+                    label = convert(mode)
+                    label.source = source
+                    assert label.text == source.getMoonPhaseText() == package._(key)
+                icon = convert("moonphaseicon")
+                icon.source = source
+                assert icon.text == source.getMoonPixFilename() == key.lower().replace(" ", "_") + ".png"
+                assert Path(icon.iconfilename).name == icon.text
         for phase in ("Day", "Night"):
             label = convert(phase.lower() + "Label,day1")
             label.source = source

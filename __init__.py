@@ -1,9 +1,11 @@
 from Components.Language import language
 from Tools.Directories import resolveFilename, SCOPE_PLUGINS
+from pathlib import Path
 import gettext
 import re
 
-__version__ = "2.4.2"
+# Snapshot at import. A running GUI must not claim to run newly installed code.
+__version__ = Path(__file__).with_name("VERSION").read_text(encoding="ascii").strip()
 
 PluginLanguageDomain = "speedy_OAWeather"
 PluginLanguagePath = "Extensions/speedy_OAWeather/locale"

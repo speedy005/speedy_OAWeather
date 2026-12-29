@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: el\n"
 "Language-Team: el\n"
@@ -403,3 +403,27 @@ msgstr "Ενημέρωση μέσω διαδικτύου"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "Πατήστε OK για να ανοίξετε το μενού ενημερώσεων, να ελέγξετε για ενημερώσεις ή να δημιουργήσετε ή να επαναφέρετε αντίγραφο ασφαλείας."
+
+msgid "New moon"
+msgstr "Νέα Σελήνη"
+
+msgid "Waxing crescent"
+msgstr "Αύξων μηνίσκος"
+
+msgid "First quarter"
+msgstr "Πρώτο τέταρτο"
+
+msgid "Waxing gibbous"
+msgstr "Αύξουσα αμφίκυρτη Σελήνη"
+
+msgid "Full moon"
+msgstr "Πανσέληνος"
+
+msgid "Waning gibbous"
+msgstr "Φθίνουσα αμφίκυρτη Σελήνη"
+
+msgid "Last quarter"
+msgstr "Τελευταίο τέταρτο"
+
+msgid "Waning crescent"
+msgstr "Φθίνων μηνίσκος"

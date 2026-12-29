@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.4 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.4\n"
+"Project-Id-Version: speedy_OAWeather 2.4.6\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 10:52+0100\n"
-"PO-Revision-Date: 2026-12-27 10:52+0100\n"
+"POT-Creation-Date: 2026-12-29 14:02+0100\n"
+"PO-Revision-Date: 2026-12-29 14:02+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: nl\n"
 "Language-Team: nl\n"
@@ -401,3 +401,27 @@ msgstr "Online bijwerken"
 
 msgid "Press OK to open the update menu, check for updates, or create or restore a backup."
 msgstr "Druk op OK om het updatemenu te openen, naar updates te zoeken of een reservekopie te maken of terug te zetten."
+
+msgid "New moon"
+msgstr "Nieuwe maan"
+
+msgid "Waxing crescent"
+msgstr "Wassende maansikkel"
+
+msgid "First quarter"
+msgstr "Eerste kwartier"
+
+msgid "Waxing gibbous"
+msgstr "Wassende gibbeuze maan"
+
+msgid "Full moon"
+msgstr "Volle maan"
+
+msgid "Waning gibbous"
+msgstr "Afnemende gibbeuze maan"
+
+msgid "Last quarter"
+msgstr "Laatste kwartier"
+
+msgid "Waning crescent"
+msgstr "Afnemende maansikkel"
