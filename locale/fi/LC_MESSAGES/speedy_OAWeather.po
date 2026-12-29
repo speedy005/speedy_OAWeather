@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: fi\n"
 "Language-Team: fi\n"
@@ -427,3 +427,72 @@ msgstr "Viimeinen neljännes"
 
 msgid "Waning crescent"
 msgstr "Vähenevä sirppi"
+
+msgid "Download"
+msgstr "Lataus"
+
+msgid "Checksum verification"
+msgstr "Tarkistussumman vahvistus"
+
+msgid "Backup"
+msgstr "Varmuuskopiointi"
+
+msgid "Installation"
+msgstr "Asennus"
+
+msgid "Checking installed files"
+msgstr "Tarkistetaan asennettuja tiedostoja"
+
+msgid "Installation log"
+msgstr "Asennusloki"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Odota. Älä sammuta vastaanotinta."
+
+msgid "OK to close"
+msgstr "Sulje painamalla OK"
+
+msgid "Installation complete"
+msgstr "Asennus valmis"
+
+msgid "Installation failed"
+msgstr "Asennus epäonnistui"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Asennus onnistui. Haluatko käynnistää käyttöliittymän uudelleen nyt?"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Muokattu tiedosto: %s"
+
+msgid "No backup found."
+msgstr "Varmuuskopiota ei löytynyt."
+
+msgid "Not enough free space."
+msgstr "Vapaa tila ei riitä."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Virheellinen paketti tai SHA-256-tarkistussumma."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Päivitysvirhe: %s"
+
+msgid "Unexpected download address."
+msgstr "Odottamaton latausosoite."
+
+msgid "Invalid download size."
+msgstr "Virheellinen latauskoko."
+
+msgid "Incomplete download."
+msgstr "Lataus jäi kesken."
+
+msgid "Invalid update metadata."
+msgstr "Virheelliset päivitystiedot."
+
+msgid "Invalid version."
+msgstr "Virheellinen versio."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "Palautus epäonnistui: %s"

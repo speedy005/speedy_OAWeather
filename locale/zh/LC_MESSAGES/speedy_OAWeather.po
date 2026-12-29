@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: zh\n"
 "Language-Team: zh\n"
@@ -415,3 +415,72 @@ msgstr "下弦月"
 
 msgid "Waning crescent"
 msgstr "残月"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Checksum verification"
+msgstr "校验和验证"
+
+msgid "Backup"
+msgstr "备份"
+
+msgid "Installation"
+msgstr "安装"
+
+msgid "Checking installed files"
+msgstr "正在检查已安装的文件"
+
+msgid "Installation log"
+msgstr "安装日志"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "请稍候。请勿关闭接收器。"
+
+msgid "OK to close"
+msgstr "按 OK 关闭"
+
+msgid "Installation complete"
+msgstr "安装完成"
+
+msgid "Installation failed"
+msgstr "安装失败"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "安装成功。是否立即重启图形界面？"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "已修改的文件：%s"
+
+msgid "No backup found."
+msgstr "未找到备份。"
+
+msgid "Not enough free space."
+msgstr "可用空间不足。"
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "软件包或 SHA-256 校验和无效。"
+
+#, python-format
+msgid "Update error: %s"
+msgstr "更新错误：%s"
+
+msgid "Unexpected download address."
+msgstr "下载地址与预期不符。"
+
+msgid "Invalid download size."
+msgstr "下载大小无效。"
+
+msgid "Incomplete download."
+msgstr "下载不完整。"
+
+msgid "Invalid update metadata."
+msgstr "更新信息无效。"
+
+msgid "Invalid version."
+msgstr "版本无效。"
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "恢复失败：%s"

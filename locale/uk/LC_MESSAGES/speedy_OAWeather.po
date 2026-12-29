@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: uk\n"
 "Language-Team: uk\n"
@@ -424,3 +424,72 @@ msgstr "Остання чверть"
 
 msgid "Waning crescent"
 msgstr "Спадний серп"
+
+msgid "Download"
+msgstr "Завантаження"
+
+msgid "Checksum verification"
+msgstr "Перевірка контрольної суми"
+
+msgid "Backup"
+msgstr "Резервне копіювання"
+
+msgid "Installation"
+msgstr "Встановлення"
+
+msgid "Checking installed files"
+msgstr "Перевірка встановлених файлів"
+
+msgid "Installation log"
+msgstr "Журнал встановлення"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Зачекайте. Не вимикайте приймач."
+
+msgid "OK to close"
+msgstr "OK для закриття"
+
+msgid "Installation complete"
+msgstr "Встановлення завершено"
+
+msgid "Installation failed"
+msgstr "Помилка встановлення"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Встановлення успішне. Перезапустити графічний інтерфейс зараз?"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Змінений файл: %s"
+
+msgid "No backup found."
+msgstr "Резервної копії не знайдено."
+
+msgid "Not enough free space."
+msgstr "Недостатньо вільного місця."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Неправильний пакет або контрольна сума SHA-256."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Помилка оновлення: %s"
+
+msgid "Unexpected download address."
+msgstr "Неочікувана адреса завантаження."
+
+msgid "Invalid download size."
+msgstr "Некоректний розмір завантаження."
+
+msgid "Incomplete download."
+msgstr "Завантаження не завершено."
+
+msgid "Invalid update metadata."
+msgstr "Некоректні дані оновлення."
+
+msgid "Invalid version."
+msgstr "Неприпустима версія."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "Помилка відновлення: %s"

@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: cs\n"
 "Language-Team: cs\n"
@@ -419,3 +419,72 @@ msgstr "Poslední čtvrť"
 
 msgid "Waning crescent"
 msgstr "Ubývající srpek"
+
+msgid "Download"
+msgstr "Stahování"
+
+msgid "Checksum verification"
+msgstr "Ověření kontrolního součtu"
+
+msgid "Backup"
+msgstr "Zálohování"
+
+msgid "Installation"
+msgstr "Instalace"
+
+msgid "Checking installed files"
+msgstr "Kontrola nainstalovaných souborů"
+
+msgid "Installation log"
+msgstr "Protokol instalace"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Čekejte prosím. Nevypínejte přijímač."
+
+msgid "OK to close"
+msgstr "Zavřít tlačítkem OK"
+
+msgid "Installation complete"
+msgstr "Instalace dokončena"
+
+msgid "Installation failed"
+msgstr "Instalace selhala"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Instalace proběhla úspěšně. Chcete nyní restartovat uživatelské rozhraní?"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Změněný soubor: %s"
+
+msgid "No backup found."
+msgstr "Záloha nenalezena."
+
+msgid "Not enough free space."
+msgstr "Nedostatek volného místa."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Neplatný balíček nebo kontrolní součet SHA-256."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Chyba aktualizace: %s"
+
+msgid "Unexpected download address."
+msgstr "Neočekávaná adresa stahování."
+
+msgid "Invalid download size."
+msgstr "Neplatná velikost stahovaného souboru."
+
+msgid "Incomplete download."
+msgstr "Stahování není dokončeno."
+
+msgid "Invalid update metadata."
+msgstr "Neplatné údaje aktualizace."
+
+msgid "Invalid version."
+msgstr "Neplatná verze."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "Obnovení selhalo: %s"

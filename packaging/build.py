@@ -18,7 +18,7 @@ version = (project / "VERSION").read_text(encoding="ascii").strip()
 if not re.fullmatch(r"(?:0|[1-9][0-9]{0,5})(?:\.(?:0|[1-9][0-9]{0,5})){2}", version):
     raise ValueError("Invalid VERSION")
 baseline = project / "2.4.1/speedy_OAWeather-2.4.1-GitHub.zip"
-prior_versions = ("2.4.2", "2.4.3", "2.4.4", "2.4.5")
+prior_versions = ("2.4.2", "2.4.3", "2.4.4", "2.4.5", "2.4.6")
 with tempfile.TemporaryDirectory() as working:
     revision = version + "-r0"
     root = Path(working) / "root"
@@ -131,12 +131,9 @@ Description: speedy_OAWeather weather forecasts for Enigma2
     release["SHA256SUMS"] = "".join(
         f"{hashlib.sha256(data).hexdigest()}  {path}\n"
         for path, data in sorted(release.items())).encode()
-    # Master d9d6561 lacked these files and still had the old version literal.
-    # Include the verified copies when bridging both 2.4.5 baselines.
-    repair = {".gitattributes", ".gitignore", "packaging/cache-cleanup", "__init__.py"}
     with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as out:
         for path, data in sorted(release.items()):
-            if old.get(path) != data or (version == "2.4.6" and path in repair):
+            if old.get(path) != data:
                 item = zipfile.ZipInfo(path)
                 item.external_attr = (0o100755 if path in ("installer.sh", "packaging/preinst", "packaging/cache-cleanup") else 0o100644) << 16
                 out.writestr(item, data, compress_type=zipfile.ZIP_DEFLATED)

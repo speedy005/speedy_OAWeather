@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: de\n"
 "Language-Team: de\n"
@@ -427,3 +427,72 @@ msgstr "Letztes Viertel"
 
 msgid "Waning crescent"
 msgstr "Abnehmende Sichel"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Checksum verification"
+msgstr "Prüfsummenprüfung"
+
+msgid "Backup"
+msgstr "Sicherung"
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "Checking installed files"
+msgstr "Installierte Dateien prüfen"
+
+msgid "Installation log"
+msgstr "Installationsprotokoll"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Bitte warten. Receiver nicht ausschalten."
+
+msgid "OK to close"
+msgstr "Mit OK schließen"
+
+msgid "Installation complete"
+msgstr "Installation abgeschlossen"
+
+msgid "Installation failed"
+msgstr "Installation fehlgeschlagen"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Installation erfolgreich. Möchtest du die GUI jetzt neu starten?"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Geänderte Datei: %s"
+
+msgid "No backup found."
+msgstr "Keine Sicherung gefunden."
+
+msgid "Not enough free space."
+msgstr "Nicht genügend freier Speicherplatz."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Ungültiges Paket oder falsche SHA-256-Prüfsumme."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Update-Fehler: %s"
+
+msgid "Unexpected download address."
+msgstr "Unerwartete Download-Adresse."
+
+msgid "Invalid download size."
+msgstr "Ungültige Downloadgröße."
+
+msgid "Incomplete download."
+msgstr "Download unvollständig."
+
+msgid "Invalid update metadata."
+msgstr "Ungültige Updateinformationen."
+
+msgid "Invalid version."
+msgstr "Ungültige Version."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "Wiederherstellung fehlgeschlagen: %s"

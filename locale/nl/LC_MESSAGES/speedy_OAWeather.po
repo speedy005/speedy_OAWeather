@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: nl\n"
 "Language-Team: nl\n"
@@ -425,3 +425,72 @@ msgstr "Laatste kwartier"
 
 msgid "Waning crescent"
 msgstr "Afnemende maansikkel"
+
+msgid "Download"
+msgstr "Downloaden"
+
+msgid "Checksum verification"
+msgstr "Controlesom verifiëren"
+
+msgid "Backup"
+msgstr "Back-up maken"
+
+msgid "Installation"
+msgstr "Installatie"
+
+msgid "Checking installed files"
+msgstr "Geïnstalleerde bestanden controleren"
+
+msgid "Installation log"
+msgstr "Installatielogboek"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Even geduld. Schakel de ontvanger niet uit."
+
+msgid "OK to close"
+msgstr "OK om te sluiten"
+
+msgid "Installation complete"
+msgstr "Installatie voltooid"
+
+msgid "Installation failed"
+msgstr "Installatie mislukt"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Installatie geslaagd. Wil je de gebruikersinterface nu opnieuw starten?"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Gewijzigd bestand: %s"
+
+msgid "No backup found."
+msgstr "Geen back-up gevonden."
+
+msgid "Not enough free space."
+msgstr "Onvoldoende vrije ruimte."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Ongeldig pakket of onjuiste SHA-256-controlesom."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Updatefout: %s"
+
+msgid "Unexpected download address."
+msgstr "Onverwacht downloadadres."
+
+msgid "Invalid download size."
+msgstr "Ongeldige downloadgrootte."
+
+msgid "Incomplete download."
+msgstr "Download onvolledig."
+
+msgid "Invalid update metadata."
+msgstr "Ongeldige updategegevens."
+
+msgid "Invalid version."
+msgstr "Ongeldige versie."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "Herstel mislukt: %s"

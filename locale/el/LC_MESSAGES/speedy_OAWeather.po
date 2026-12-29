@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: el\n"
 "Language-Team: el\n"
@@ -427,3 +427,72 @@ msgstr "Τελευταίο τέταρτο"
 
 msgid "Waning crescent"
 msgstr "Φθίνων μηνίσκος"
+
+msgid "Download"
+msgstr "Λήψη"
+
+msgid "Checksum verification"
+msgstr "Έλεγχος αθροίσματος ελέγχου"
+
+msgid "Backup"
+msgstr "Αντίγραφο ασφαλείας"
+
+msgid "Installation"
+msgstr "Εγκατάσταση"
+
+msgid "Checking installed files"
+msgstr "Έλεγχος εγκατεστημένων αρχείων"
+
+msgid "Installation log"
+msgstr "Καταγραφή εγκατάστασης"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Περιμένετε. Μην απενεργοποιήσετε τον δέκτη."
+
+msgid "OK to close"
+msgstr "OK για κλείσιμο"
+
+msgid "Installation complete"
+msgstr "Η εγκατάσταση ολοκληρώθηκε"
+
+msgid "Installation failed"
+msgstr "Η εγκατάσταση απέτυχε"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Η εγκατάσταση ήταν επιτυχής. Θέλετε να επανεκκινήσετε τώρα το γραφικό περιβάλλον;"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Τροποποιημένο αρχείο: %s"
+
+msgid "No backup found."
+msgstr "Δεν βρέθηκε αντίγραφο ασφαλείας."
+
+msgid "Not enough free space."
+msgstr "Ανεπαρκής ελεύθερος χώρος."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Μη έγκυρο πακέτο ή άθροισμα ελέγχου SHA-256."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Σφάλμα ενημέρωσης: %s"
+
+msgid "Unexpected download address."
+msgstr "Μη αναμενόμενη διεύθυνση λήψης."
+
+msgid "Invalid download size."
+msgstr "Μη έγκυρο μέγεθος λήψης."
+
+msgid "Incomplete download."
+msgstr "Η λήψη δεν ολοκληρώθηκε."
+
+msgid "Invalid update metadata."
+msgstr "Μη έγκυρα στοιχεία ενημέρωσης."
+
+msgid "Invalid version."
+msgstr "Μη έγκυρη έκδοση."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "Η επαναφορά απέτυχε: %s"

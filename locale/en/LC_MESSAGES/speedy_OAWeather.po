@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: en\n"
 "Language-Team: en\n"
@@ -437,3 +437,72 @@ msgstr "Last quarter"
 
 msgid "Waning crescent"
 msgstr "Waning crescent"
+
+msgid "Download"
+msgstr "Download"
+
+msgid "Checksum verification"
+msgstr "Checksum verification"
+
+msgid "Backup"
+msgstr "Backup"
+
+msgid "Installation"
+msgstr "Installation"
+
+msgid "Checking installed files"
+msgstr "Checking installed files"
+
+msgid "Installation log"
+msgstr "Installation log"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Please wait. Do not switch off the receiver."
+
+msgid "OK to close"
+msgstr "OK to close"
+
+msgid "Installation complete"
+msgstr "Installation complete"
+
+msgid "Installation failed"
+msgstr "Installation failed"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Installation successful. Would you like to restart the GUI now?"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Modified file: %s"
+
+msgid "No backup found."
+msgstr "No backup found."
+
+msgid "Not enough free space."
+msgstr "Not enough free space."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Invalid package or SHA-256 checksum."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Update error: %s"
+
+msgid "Unexpected download address."
+msgstr "Unexpected download address."
+
+msgid "Invalid download size."
+msgstr "Invalid download size."
+
+msgid "Incomplete download."
+msgstr "Incomplete download."
+
+msgid "Invalid update metadata."
+msgstr "Invalid update metadata."
+
+msgid "Invalid version."
+msgstr "Invalid version."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "Rollback failed: %s"

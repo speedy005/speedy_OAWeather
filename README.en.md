@@ -1,8 +1,14 @@
-# speedy_OAWeather 2.4.6
+# speedy_OAWeather 2.4.7
 
 [Deutsche Anleitung](README.md)
 
-Weather forecasts for Enigma2 using MSN, Open-Meteo or OpenWeatherMap. Use the standalone installer for a first installation or an upgrade. The GitHub update ZIP also restores missing files from the 2.4.5 repository.
+Weather forecasts for Enigma2 using MSN, Open-Meteo or OpenWeatherMap. Use the standalone installer for a first installation or an upgrade. The GitHub update ZIP applies to 2.4.6.
+
+## Installation progress in 2.4.7
+
+The update from 2.4.6 still uses the old installer window. Restart Enigma2 to load 2.4.7. On the next online update, the bar tracks the overall operation, including download, checksum verification, backup, installation and the final file check. The download uses the byte count when the server supplies a size. During installation the bar waits for opkg while the log displays its output. Use Up and Down to scroll. Do not power off the receiver.
+
+After a verified installation, choose Yes to restart the GUI or No to restart later. No is preselected. Press OK to close the finished log. Until restart, another update is blocked. On failure, review the message, affected path or opkg output and the recovery result before retrying. Do not edit installed.json.
 
 ## Moon phase in skins
 
@@ -39,7 +45,7 @@ The installer reads [version.json on master](https://raw.githubusercontent.com/s
 If the repository is unavailable, copy the verified standalone IPK to `/tmp/` and install it directly.
 
 ```sh
-opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.6-r0_all.ipk
+opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.7-r0_all.ipk
 ```
 
 ## Backup and recovery
@@ -57,4 +63,4 @@ Open **Weather settings → Online update → OK** or use the existing Extension
 
 ## GitHub files
 
-Apply the GitHub update ZIP to the complete 2.4.5 tree. For an empty directory extract the 2.4.6 FULL ZIP. Verify the merged tree with `sha256sum -c SHA256SUMS`. Keep the IPK in `packages/` and the installer and manifest in the repository root. See COPYING for the GPL-3.0-or-later license.
+Apply the GitHub update ZIP to the complete 2.4.6 tree. For an empty directory extract the 2.4.7 FULL ZIP. Verify the merged tree with `sha256sum -c SHA256SUMS`. Keep the IPK in `packages/` and the installer and manifest in the repository root. See COPYING for the GPL-3.0-or-later license.

@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language-Team: speedy_OAWeather\n"
 "MIME-Version: 1.0\n"
@@ -409,4 +409,73 @@ msgid "Last quarter"
 msgstr ""
 
 msgid "Waning crescent"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Checksum verification"
+msgstr ""
+
+msgid "Backup"
+msgstr ""
+
+msgid "Installation"
+msgstr ""
+
+msgid "Checking installed files"
+msgstr ""
+
+msgid "Installation log"
+msgstr ""
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr ""
+
+msgid "OK to close"
+msgstr ""
+
+msgid "Installation complete"
+msgstr ""
+
+msgid "Installation failed"
+msgstr ""
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr ""
+
+#, python-format
+msgid "Modified file: %s"
+msgstr ""
+
+msgid "No backup found."
+msgstr ""
+
+msgid "Not enough free space."
+msgstr ""
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr ""
+
+#, python-format
+msgid "Update error: %s"
+msgstr ""
+
+msgid "Unexpected download address."
+msgstr ""
+
+msgid "Invalid download size."
+msgstr ""
+
+msgid "Incomplete download."
+msgstr ""
+
+msgid "Invalid update metadata."
+msgstr ""
+
+msgid "Invalid version."
+msgstr ""
+
+#, python-format
+msgid "Rollback failed: %s"
 msgstr ""

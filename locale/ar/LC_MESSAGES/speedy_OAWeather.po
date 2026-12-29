@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: ar\n"
 "Language-Team: ar\n"
@@ -422,3 +422,72 @@ msgstr "التربيع الأخير"
 
 msgid "Waning crescent"
 msgstr "الهلال المتناقص"
+
+msgid "Download"
+msgstr "التنزيل"
+
+msgid "Checksum verification"
+msgstr "التحقق من المجموع الاختباري"
+
+msgid "Backup"
+msgstr "النسخ الاحتياطي"
+
+msgid "Installation"
+msgstr "التثبيت"
+
+msgid "Checking installed files"
+msgstr "التحقق من الملفات المثبتة"
+
+msgid "Installation log"
+msgstr "سجل التثبيت"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "يرجى الانتظار. لا تطفئ جهاز الاستقبال."
+
+msgid "OK to close"
+msgstr "اضغط OK للإغلاق"
+
+msgid "Installation complete"
+msgstr "اكتمل التثبيت"
+
+msgid "Installation failed"
+msgstr "فشل التثبيت"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "تم التثبيت بنجاح. هل تريد إعادة تشغيل الواجهة الآن؟"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "ملف معدّل: %s"
+
+msgid "No backup found."
+msgstr "لم يتم العثور على نسخة احتياطية."
+
+msgid "Not enough free space."
+msgstr "المساحة المتاحة غير كافية."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "الحزمة أو المجموع الاختباري SHA-256 غير صالح."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "خطأ في التحديث: %s"
+
+msgid "Unexpected download address."
+msgstr "عنوان تنزيل غير متوقع."
+
+msgid "Invalid download size."
+msgstr "حجم التنزيل غير صالح."
+
+msgid "Incomplete download."
+msgstr "التنزيل غير مكتمل."
+
+msgid "Invalid update metadata."
+msgstr "بيانات التحديث غير صالحة."
+
+msgid "Invalid version."
+msgstr "الإصدار غير صالح."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "فشلت الاستعادة: %s"

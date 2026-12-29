@@ -1,10 +1,10 @@
-# speedy_OAWeather 2.4.6 — GPL-3.0-or-later
+# speedy_OAWeather 2.4.7 — GPL-3.0-or-later
 msgid ""
 msgstr ""
-"Project-Id-Version: speedy_OAWeather 2.4.6\n"
+"Project-Id-Version: speedy_OAWeather 2.4.7\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 14:02+0100\n"
-"PO-Revision-Date: 2026-12-29 14:02+0100\n"
+"POT-Creation-Date: 2026-12-29 14:40+0100\n"
+"PO-Revision-Date: 2026-12-29 14:40+0100\n"
 "Last-Translator: speedy_OAWeather\n"
 "Language: hu\n"
 "Language-Team: hu\n"
@@ -425,3 +425,72 @@ msgstr "Utolsó negyed"
 
 msgid "Waning crescent"
 msgstr "Fogyó holdsarló"
+
+msgid "Download"
+msgstr "Letöltés"
+
+msgid "Checksum verification"
+msgstr "Ellenőrzőösszeg vizsgálata"
+
+msgid "Backup"
+msgstr "Biztonsági mentés"
+
+msgid "Installation"
+msgstr "Telepítés"
+
+msgid "Checking installed files"
+msgstr "Telepített fájlok ellenőrzése"
+
+msgid "Installation log"
+msgstr "Telepítési napló"
+
+msgid "Please wait. Do not switch off the receiver."
+msgstr "Kérjük, várjon. Ne kapcsolja ki a vevőkészüléket."
+
+msgid "OK to close"
+msgstr "Bezárás az OK gombbal"
+
+msgid "Installation complete"
+msgstr "A telepítés befejeződött"
+
+msgid "Installation failed"
+msgstr "A telepítés sikertelen"
+
+msgid "Installation successful. Would you like to restart the GUI now?"
+msgstr "Sikeres telepítés. Újraindítja most a kezelőfelületet?"
+
+#, python-format
+msgid "Modified file: %s"
+msgstr "Módosított fájl: %s"
+
+msgid "No backup found."
+msgstr "Nem található biztonsági mentés."
+
+msgid "Not enough free space."
+msgstr "Nincs elég szabad hely."
+
+msgid "Invalid package or SHA-256 checksum."
+msgstr "Érvénytelen csomag vagy SHA-256 ellenőrzőösszeg."
+
+#, python-format
+msgid "Update error: %s"
+msgstr "Frissítési hiba: %s"
+
+msgid "Unexpected download address."
+msgstr "Váratlan letöltési cím."
+
+msgid "Invalid download size."
+msgstr "Érvénytelen letöltési méret."
+
+msgid "Incomplete download."
+msgstr "A letöltés hiányos."
+
+msgid "Invalid update metadata."
+msgstr "Érvénytelen frissítési adatok."
+
+msgid "Invalid version."
+msgstr "Érvénytelen verzió."
+
+#, python-format
+msgid "Rollback failed: %s"
+msgstr "A visszaállítás sikertelen: %s"

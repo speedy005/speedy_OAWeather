@@ -35,15 +35,18 @@ with tempfile.TemporaryDirectory() as work:
     with zipfile.ZipFile(project / "2.4.3/speedy_OAWeather-2.4.3-GitHub-Update.zip") as archive:
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
-    old_smoke = Path(work) / "smoke245.py"
+    old_smoke = Path(work) / "smoke246.py"
     with zipfile.ZipFile(project / "2.4.4/speedy_OAWeather-2.4.4-GitHub-Update.zip") as archive:
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
     with zipfile.ZipFile(project / "2.4.5/speedy_OAWeather-2.4.5-GitHub-Update.zip") as archive:
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
+    with zipfile.ZipFile(project / "2.4.6/speedy_OAWeather-2.4.6-GitHub-Update.zip") as archive:
+        archive.extractall(repo)
+    subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
     shutil.copyfile(repo / "tests/smoke.py", old_smoke)
-    ipk = repo / "packages" / (package + "_2.4.5-r0_all.ipk")
+    ipk = repo / "packages" / (package + "_2.4.6-r0_all.ipk")
     root = Path(work) / "receiver"
     db = root / "var/lib/dpkg"
     db.mkdir(parents=True)
@@ -85,17 +88,13 @@ with tempfile.TemporaryDirectory() as work:
     before = snapshot(base)
     repo = Path(work) / "repo"
     with zipfile.ZipFile(next(release.glob("*GitHub-Update.zip"))) as archive:
-        # Only the known gaps in GitHub master may duplicate local baseline files.
-        repairs = {".gitattributes", ".gitignore", "packaging/cache-cleanup", "__init__.py"}
-        repeated = {path for path in archive.namelist()
-                    if (repo / path).exists() and archive.read(path) == (repo / path).read_bytes()}
-        assert repeated == (repairs if current == "2.4.6" else set()), repeated
-        if current == "2.4.6":
-            assert archive.read("speedy_OAWeather.png") == (project / "speedy_OAWeather.png").read_bytes()
+        for name in archive.namelist():
+            assert not (repo / name).exists() or archive.read(name) != (repo / name).read_bytes(), name
         assert archive.testzip() is None
         assert all("optional" not in p.split("/") for p in archive.namelist())
         archive.extractall(repo)
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=repo, check=True)
+    assert (repo / "speedy_OAWeather.png").read_bytes() == (project / "speedy_OAWeather.png").read_bytes()
     metadata = json.loads((repo / "version.json").read_text())
     url = "https://raw.githubusercontent.com/speedy005/speedy_OAWeather/master/"
     assert metadata["branch"] == "master" and metadata["version"] == current
@@ -111,7 +110,7 @@ with tempfile.TemporaryDirectory() as work:
         (settings / filename).write_text("user data")
     saved = snapshot(settings)
 
-    def simulate_install(path, rollback=False):
+    def simulate_install(path, rollback=False, report=None):
         with tempfile.TemporaryDirectory() as stage:
             tree = Path(stage) / "raw"
             copy = Path(stage) / path.name
@@ -141,7 +140,7 @@ with tempfile.TemporaryDirectory() as work:
     for _ in range(2):
         subprocess.run(manager + ["-i", test_ipk], check=True)
         assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.5")
+    u = load_updater("2.4.6")
     assert u.check() == metadata and u.version("2.4.10") > u.version("2.4.9")
     with patch.object(u, "fetch", side_effect=u.HTTPError(url, 404, "Not Found", {}, None)):
         assert u.run("check") == "No data available."
@@ -223,7 +222,7 @@ with tempfile.TemporaryDirectory() as work:
     seed_caches()
     v.run("restore")
     assert snapshot(base) == {**before, **payload}
-    u = load_updater("2.4.5")
+    u = load_updater("2.4.6")
     assert u.run("check") == metadata
     assert u.run("update", metadata) == "Installation complete. Restart Enigma2."
     assert u.run("check") == "Restart Enigma2."

@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2.4.7
+
+- Online-Installation mit Fortschrittsbalken, Prozentwert, aktuellem Arbeitsschritt und scrollbarem Live-Protokoll von opkg.
+- Nach Prüfung der installierten Dateien lässt sich die Enigma2-Oberfläche mit Ja neu starten. Nein verschiebt den Neustart.
+- Fehler nennen den betroffenen Schritt und die Ursache. Bei fehlgeschlagener Installation zeigt das Plugin auch das Ergebnis der Wiederherstellung.
+- Neue Texte in allen 15 Sprachen. Beim Wechsel von 2.4.6 ist noch das alte Updatefenster aktiv.
+
 ## 2.4.6
 
 - Die Source liefert mit `getMoonPhaseText()` den Namen der aktuellen Mondphase in allen 15 Sprachen.

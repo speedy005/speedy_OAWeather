@@ -33,7 +33,7 @@
 | 📺 TV-friendly interface | HD and Full HD layouts; display may vary with your active skin |
 | 🌍 Languages | 15 language catalogues |
 | 🔄 Online updates | Version check via GitHub, SHA-256 integrity verification and confirmation before installation |
-| 📦 Installer | Optional shell installer for initial installation and updates (2.4.5; once published) |
+| 📦 Installer | Optional shell installer for initial installation and updates (2.4.7) |
 | 🛟 Backup & recovery | Create a backup and restore an earlier installation if necessary |
 
 Weather data is provided by **MSN Weather**. Availability and detail depend on the location and the data provider.
@@ -52,7 +52,7 @@ The source `session.speedy_OAWeather` provides the current phase in the selected
 
 **Requirements:** Enigma2 with Python 3, an internet connection and sufficient free storage for installation and backups.
 
-#### Option A — GitHub installer (2.4.5)
+#### Option A — GitHub installer (2.4.7)
 
 Once `installer.sh` is published in the root of `master`, download it via SSH on your receiver:
 
@@ -72,10 +72,10 @@ The installer is intended to select the current IPK using `version.json`, verify
 
 1. Obtain the matching `.ipk` package from the project repository.
 2. Transfer it to `/tmp` on your receiver.
-3. Install it using your image's local IPK installer, or via SSH. For example, for the initial 2.4.0 package:
+3. Install it using your image's local IPK installer, or via SSH. For example, for version 2.4.7:
 
    ```sh
-   opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.0-r0_all.ipk
+   opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.7-r0_all.ipk
    ```
 
    Use the actual filename of the package you downloaded.
@@ -94,6 +94,12 @@ The installer is intended to select the current IPK using `version.json`, verify
 | OK | Show details |
 | MENU | Settings |
 
+### Installation progress in 2.4.7
+
+The update from 2.4.6 still uses the old installer window. Restart Enigma2 to load 2.4.7. On the next online update, the bar tracks the overall operation, including download, checksum verification, backup, installation and the final file check. The download uses the byte count when the server supplies a size. During installation the bar waits for opkg while the log displays its output. Use Up and Down to scroll. Do not power off the receiver.
+
+After a verified installation, choose Yes to restart the GUI or No to restart later. No is preselected. Press OK to close the finished log. Until restart, another update is blocked. On failure, review the message, affected path or opkg output and the recovery result before retrying. Do not edit installed.json.
+
 ### Online updates
 
 From live television, open the Enigma2 extensions menu (on some openATV configurations, **long-press Blue**), then select:
@@ -109,7 +115,7 @@ Updates use the repository's `master` branch and its `version.json` metadata. Co
 > [!IMPORTANT]
 > Keep sufficient flash space for the update and backup. On multiboot receivers, other installed images may share the same partition. If an update fails, retain the current installation, check the free space with `df -h /` and consult the updater log. Never disable checksum or space checks.
 
-Check the offered version and known issues before installing. The 2.4.5 installer and in-plugin update entry still require confirmation on the receiver. The 2.4.x update and layout changes are being tested on openATV 8.1; compatibility with every image and skin is not guaranteed.
+Check the offered version and known issues before installing. The 2.4.7 installer and in-plugin update entry still require confirmation on the receiver. The 2.4.x update and layout changes are being tested on openATV 8.1; compatibility with every image and skin is not guaranteed.
 
 ### Support
 
@@ -137,7 +143,7 @@ Please include your receiver model, Enigma2 image, Python version, installed plu
 | 📺 TV-gerechte Oberfläche | HD- und Full-HD-Layouts; Darstellung abhängig vom aktiven Skin |
 | 🌍 Sprachen | 15 Sprachkataloge |
 | 🔄 Online-Updates | Versionsprüfung über GitHub, SHA-256-Integritätsprüfung und Bestätigung vor der Installation |
-| 📦 Installer | Optionaler Shell-Installer für Erstinstallation und Updates (2.4.5; nach Veröffentlichung) |
+| 📦 Installer | Optionaler Shell-Installer für Erstinstallation und Updates (2.4.7) |
 | 🛟 Sicherung & Wiederherstellung | Sicherung erstellen und bei Bedarf eine frühere Installation wiederherstellen |
 
 Die Wetterdaten stammen von **MSN Weather**. Verfügbarkeit und Umfang hängen vom Standort und vom Datenanbieter ab.
@@ -156,7 +162,7 @@ Die Source `session.speedy_OAWeather` liefert über `getMoonPhaseText()` die akt
 
 **Voraussetzungen:** Enigma2 mit Python 3, Internetverbindung und ausreichend freier Speicherplatz für die Installation sowie Sicherungen.
 
-#### Variante A — GitHub-Installer (2.4.5)
+#### Variante A — GitHub-Installer (2.4.7)
 
 Sobald `installer.sh` im Stammverzeichnis von `master` veröffentlicht wurde, per SSH auf dem Receiver herunterladen:
 
@@ -176,10 +182,10 @@ Der Installer soll das aktuelle IPK anhand von `version.json` auswählen, die SH
 
 1. Das passende `.ipk`-Paket aus dem Projekt-Repository herunterladen.
 2. Die Datei nach `/tmp` auf dem Receiver übertragen.
-3. Das Paket über die lokale IPK-Installation des Images oder per SSH installieren. Beispiel für das Erstinstallationspaket 2.4.0:
+3. Das Paket über die lokale IPK-Installation des Images oder per SSH installieren. Beispiel für Version 2.4.7:
 
    ```sh
-   opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.0-r0_all.ipk
+   opkg install /tmp/enigma2-plugin-extensions-speedy-oaweather_2.4.7-r0_all.ipk
    ```
 
    Den tatsächlichen Namen der heruntergeladenen Datei verwenden.
@@ -198,6 +204,12 @@ Der Installer soll das aktuelle IPK anhand von `version.json` auswählen, die SH
 | OK | Details anzeigen |
 | MENU | Einstellungen |
 
+### Installationsfortschritt ab 2.4.7
+
+Beim Wechsel von 2.4.6 läuft noch das bisherige Updatefenster. Erst ein Neustart der Enigma2-Oberfläche lädt 2.4.7. Beim nächsten Online-Update zeigt der Balken den Gesamtfortschritt für Download, Prüfsummenprüfung, Sicherung, Installation und abschließende Dateiprüfung. Bei bekannter Downloadgröße zählt das Plugin die empfangenen Bytes. Während der Installation bleibt der Balken bis zur Rückmeldung von opkg stehen. Im Live-Protokoll lassen sich die Ausgaben mit ↑ und ↓ durchblättern. Den Receiver nicht ausschalten.
+
+Nach erfolgreicher Prüfung erscheint die Frage „Installation erfolgreich. Möchtest du die GUI jetzt neu starten?“ Ja fordert den Neustart der Oberfläche an. Nein ist vorausgewählt und verschiebt ihn. Mit OK lässt sich das fertige Protokoll schließen. Bis zum Neustart bleibt ein weiteres Update gesperrt. Bei Fehlern vor einem erneuten Versuch den gemeldeten Dateipfad, die opkg-Ausgabe und das Ergebnis der Wiederherstellung prüfen. Die installed.json unverändert lassen.
+
 ### Online-Updates
 
 Im normalen Fernsehbild das Enigma2-Erweiterungsmenü öffnen (bei manchen openATV-Tastenbelegungen **Blau lange drücken**). Anschließend:
@@ -213,7 +225,7 @@ Der Updater verwendet den Branch `master` und die Versionsinformationen in `vers
 > [!IMPORTANT]
 > Ausreichend freien Flash-Speicher für Update und Sicherung vorhalten. Bei Multiboot können sich mehrere Images eine Partition teilen. Wenn ein Update fehlschlägt, bestehende Installation behalten, freien Speicher mit `df -h /` prüfen und das Updateprotokoll auswerten. Prüfsummen- und Speicherplatzkontrollen nicht deaktivieren.
 
-Vor der Installation bitte die angebotene Version und bekannte Probleme beachten. Der Installer in 2.4.5 und der Update-Menüpunkt benötigen noch eine Bestätigung auf dem Receiver. Die Update- und Layoutänderungen der 2.4.x-Reihe werden auf openATV 8.1 erprobt. Eine Kompatibilität mit jedem Image und Skin ist nicht gewährleistet.
+Vor der Installation bitte die angebotene Version und bekannte Probleme beachten. Der Installer in 2.4.7 und der Update-Menüpunkt benötigen noch eine Bestätigung auf dem Receiver. Die Update- und Layoutänderungen der 2.4.x-Reihe werden auf openATV 8.1 erprobt. Eine Kompatibilität mit jedem Image und Skin ist nicht gewährleistet.
 
 ### Support
 
@@ -236,13 +248,13 @@ Weather data: MSN Weather · Platform: Enigma2
 
 ## GitHub und Prüfsummen
 
-Ziel ist [speedy005/speedy_OAWeather](https://github.com/speedy005/speedy_OAWeather), Branch `master`. Das GitHub-Update-ZIP auf den vollständigen Stand 2.4.5 anwenden. Für ein leeres Verzeichnis das FULL-ZIP 2.4.6 entpacken. Im zusammengeführten Verzeichnis prüft `sha256sum -c SHA256SUMS` den vollständigen Stand einschließlich der bisherigen IPKs. Die neue `version.json` zusammen mit dem Paket unter `packages/` übernehmen.
+Ziel ist [speedy005/speedy_OAWeather](https://github.com/speedy005/speedy_OAWeather), Branch `master`. Das GitHub-Update-ZIP auf den vollständigen Stand 2.4.6 anwenden. Für ein leeres Verzeichnis das FULL-ZIP 2.4.7 entpacken. Im zusammengeführten Verzeichnis prüft `sha256sum -c SHA256SUMS` den vollständigen Stand einschließlich der bisherigen IPKs. Die neue `version.json` zusammen mit dem Paket unter `packages/` übernehmen.
 
 ## Übersetzungen und Build
 
 Die 15 gettext-Kataloge umfassen Arabisch, Chinesisch (vereinfacht), Deutsch, Englisch, Finnisch, Französisch, Griechisch, Italienisch, Niederländisch, Polnisch, Russisch, Slowakisch, Tschechisch, Ukrainisch und Ungarisch. Für Ukrainisch wird auch der Sprachcode `ua` akzeptiert. Nach einem Sprachwechsel die GUI neu starten, damit auch beim Start erzeugte Auswahllisten aktualisiert werden.
 
-Für den lokalen Build werden Linux, Python ab 3.9 mit Babel, dpkg-deb, ar und sha256sum benötigt. Für den Delta-Vergleich das unveränderte vollständige ZIP unter `2.4.1/speedy_OAWeather-2.4.1-GitHub.zip` sowie die Updates unter `2.4.2/speedy_OAWeather-2.4.2-GitHub-Update.zip`, `2.4.3/speedy_OAWeather-2.4.3-GitHub-Update.zip` sowie `2.4.4/speedy_OAWeather-2.4.4-GitHub-Update.zip` und `2.4.5/speedy_OAWeather-2.4.5-GitHub-Update.zip` ablegen. Die PO-Dateien liegen unter `locale/<Sprache>/LC_MESSAGES/`, die Vorlage unter `locale/speedy_OAWeather.pot`. Nach Änderungen an den PO-Dateien zuerst `python3 tests/languages.py --compile` ausführen.
+Für den lokalen Build werden Linux, Python ab 3.9 mit Babel, dpkg-deb, ar und sha256sum benötigt. Die Basis besteht aus `2.4.1/speedy_OAWeather-2.4.1-GitHub.zip` und allen GitHub-Update-ZIPs von 2.4.2 bis 2.4.6 in den jeweiligen Versionsverzeichnissen, zuletzt `2.4.6/speedy_OAWeather-2.4.6-GitHub-Update.zip`. Das Banner im Projektstamm und das ursprüngliche 2.4.2-IPK unter `packages/` beibehalten. Die PO-Dateien liegen unter `locale/<Sprache>/LC_MESSAGES/`, die Vorlage unter `locale/speedy_OAWeather.pot`. Nach Änderungen an den PO-Dateien zuerst `python3 tests/languages.py --compile` ausführen.
 
 ```sh
 python3 tests/languages.py
@@ -251,9 +263,10 @@ python3 tests/layout.py
 python3 packaging/build.py
 python3 tests/package.py
 python3 tests/installer.py
+python3 tests/update_ui.py
 sha256sum -c SHA256SUMS.txt
 ```
 
-Der Build erzeugt das Verzeichnis `2.4.6/`. Im GitHub-ZIP befindet sich das jeweils neu erzeugte Update-IPK zusammen mit der passenden Versionsdatei. Die Pakettests simulieren Enigma2 und den Download. Sie verwenden eine lokale Kopie mit angepassten Eigentümerrechten in einem isolierten dpkg-Verzeichnis. Die Live-Prüfung mit opkg, den Wetterdiensten und dem gewünschten Skin erfordert einen Receiver.
+Der Build erzeugt das Verzeichnis `2.4.7/`. Im GitHub-ZIP befindet sich das jeweils neu erzeugte Update-IPK zusammen mit der passenden Versionsdatei. Die Pakettests simulieren Enigma2 und den Download. Sie verwenden eine lokale Kopie mit angepassten Eigentümerrechten in einem isolierten dpkg-Verzeichnis. Die Live-Prüfung mit opkg, den Wetterdiensten und dem gewünschten Skin erfordert einen Receiver.
 
 Lizenz GPL-3.0-or-later. Siehe COPYING und die Urheberhinweise im Quellcode.
